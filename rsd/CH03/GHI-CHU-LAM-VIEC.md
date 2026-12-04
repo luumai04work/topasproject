@@ -119,3 +119,11 @@ Người dùng yêu cầu 23/11/2026: màn Việc của tôi “xấu quá, ch�
 - **Không thư viện biểu đồ.** Thanh và cột vẽ bằng HTML/CSS; một chuỗi số liệu mỗi biểu đồ nên một màu (màu của phòng: Kinh doanh xanh dương, Điều hành tím, Kế toán xanh lơ, màu sẵn có của badge), không chú giải; đỏ chỉ cho quá hạn (K6).
 - **Không đụng scenario cũ.** Khối không phải `nav`, tiêu đề khối không chứa tên phòng hay tên thẻ, liên kết của thanh, cột có tên bắt đầu bằng tên khối, để các phép tìm theo tên của scenario CH03 hiện có (tên phòng, tên thẻ, khối thông báo) không trùng.
 - **Lời chào.** “Xin chào, <họ tên> · <thứ>, dd/mm/yyyy” theo ngày của máy chủ (K0.03), tên thứ viết đủ (“Thứ Năm”).
+
+## Chỉnh giao diện 26/11/2026 · Phân cấp mức gấp (người dùng yêu cầu)
+
+Người dùng yêu cầu: màu và biểu tượng lấy từ dữ liệu (quá hạn đỏ, cần xử lý vàng, tin báo xám); thêm dải “Cần xử lý ngay” chung mọi phòng ở đầu trang; bỏ màu trang trí theo phòng. Cách hiểu đã chọn:
+- **Bỏ màu theo phòng** (thay gạch đầu dòng “một màu của phòng” của ticket 109 ở trên): khung nhóm phòng trắng, không dải màu, không chấm màu; thanh và cột của khối theo dõi một màu xám mực `#64748b`; đỏ vẫn chỉ cho quá hạn (dòng Quá hạn của tổng hợp công nợ, K6).
+- **Dải “Cần xử lý ngay”** nằm trên mọi nhóm, gom thẻ của mọi phòng có số đỏ theo cột Đỏ của Phụ lục A (R05): số đỏ (`highlight = RED`, cột Đỏ = Số) thì ghi “<số> <đơn vị>”, dòng phụ đỏ (cột Đỏ = Dòng phụ, dòng phụ > 0) thì ghi đúng dòng phụ. Mỗi mục là liên kết tới danh sách đích của thẻ (R03), theo thứ tự của trang (R04). Không có số liệu mới: dải chỉ đọc lại câu trả lời của thẻ. Khi các thẻ đã tải xong mà không có số đỏ: một dòng “✓ Không có việc quá hạn”; đang tải: giữ chỗ bằng khung xám. Thẻ lỗi tải (E1.2) không vào dải.
+- **Không trùng tên với scenario cũ:** liên kết của dải có tên bắt đầu bằng tên mức (“Quá hạn”, chữ ẩn của biểu tượng), nên phép tìm thẻ theo tên `^<tên thẻ>` của scenario CH03 vẫn chỉ ra một thẻ.
+- **Khối Thông báo chưa đọc** dùng chung dòng thông báo của CH02, nên biểu tượng theo mức gấp như chuông (ghi chú CH02 26/11/2026).

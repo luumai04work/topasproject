@@ -8,6 +8,7 @@ Phần mềm cho doanh nghiệp lữ hành chuyên Tour Inbound và Tour Customi
 - **Quyết định rà soát 13/11/2026 (`docs/rsd/QUYET-DINH-RA-SOAT-2026-11-13.md`).** (Q-RS21) QT07 đọc Đã thu và Còn phải thu của Booking từ số liệu công nợ của KT01 (RSD KT01 5.1), không tự tính “giá trị − đã thu”; tách theo loại tiền, khoản phát sinh khác loại tiền là dòng riêng trong ô, không cộng lẫn. Sửa L2.1 bước 1, R06; thêm AC51, AC52. (Q-RS22) Tên giá trị danh mục trên báo cáo (lý do hủy…) là tên hiện tại ở QT05 lúc tải, không giữ tên lúc ghi; đếm theo giá trị nên đổi tên không tách nhóm. Sửa R03, E3.4, R07; thêm AC53. (Q-RS17) Ghi Chốt là tạo Booking (RSD KD06 R19): cột báo giá của Danh sách yêu cầu QT08 theo RSD KD05 R03 (phiên bản của Booking khi có Booking Hiệu lực). Sửa 2.x bảng nhãn, L3.3 bước 1, R07; thêm AC54. Hình W05, W10 chưa vẽ lại.
 - **Thay đổi ở v1.3 (12/11/2026).** Cập nhật theo quyết định phase coding. Đổi tên RSD và thư mục từ QT06-QT12 thành QT07-QT12. C3: bỏ trọn QT06 (thống kê Survey và chiến dịch email): mục 3.1 (L1.1–L1.3, E1.1–E1.6), R05, AC06–AC13 để lại dòng “Bỏ theo C3”; bỏ dòng QT06 ở 1.1, 1.2, 1.3, 1.5, 2.1, 2.3, R02, R12, R13, R16, 5.1, 5.2, E8.8; bỏ nhúng W01–W03 (giữ tệp PNG). Còn sáu báo cáo QT07–QT12. Q1: mục 1.4 thành quyền mặc định theo vai trò, mặc định mọi vai trò xem và xuất cả sáu báo cáo, cấu hình ở QT02 (1.4, R01, R13, R15, AC01); ví dụ khoan sâu sang KT01 bỏ “chỉ Booking mình phụ trách”; Mở lại yêu cầu theo quyền ở KD06 (L3.3, E3.2). U3: bộ lọc nhớ theo người dùng, cả sau khi đăng xuất (1.2, L8.1, R14). K6: “ngừng sử dụng”, “cho phép sử dụng” đổi theo công tắc Đang dùng / Ngừng dùng (L6.2, E6.4). Không dựng lại wireframe; hình lệch ghi chú ở phần Dữ liệu trên hình.
 - **Thay đổi ở v1.3 (bổ sung 12/11/2026 · sau rà soát HD01).** Câu “mặc định mọi vai trò xem” thêm “trừ vai trò thuộc phòng HDV (RSD QT02 R04)” ở Quyết định (4), 1.2, 1.4 (thêm ý vai trò thuộc phòng HDV), 1.5, R01, bảng cấu hình phụ thuộc. Không đổi luồng, AC.
+- **Thay đổi ở v1.3 (bổ sung 26/11/2026 · người dùng chốt).** Bộ lọc Khách hàng và mọi bộ lọc Người phụ trách thành **chọn nhiều** (CGD K2.02 “Chọn nhiều”, “Người”): dòng khớp khi có bất kỳ giá trị đã chọn; các bộ lọc khác nhau vẫn kết hợp theo “và” (CGD K2.05). Áp cho Khách hàng (QT07, QT09), Người phụ trách (QT07, QT08, QT09 cả hai nhóm Kinh doanh và Điều hành), Khách hàng hoặc NCC (QT10), Điều hành phụ trách (QT12, kể cả Chưa giao); NCC của QT11 vốn đã chọn nhiều. Sửa R02, R13, 5.2; thêm AC55. Không đổi luồng, hình.
 - **Thay đổi ở v1.2 (12/11/2026).** Đồng bộ sau rà soát mâu thuẫn lần ba. (1) Tình trạng bước Remarketing theo RSD KD10 2.4: bước kế tiếp Sắp gửi, các bước sau Chờ; sửa 2.3 (thêm Chờ), L1.3; tên bước trên W03 lấy theo tiêu đề email ở RSD KD10 W11; dựng lại W03. (2) Ví dụ ở E8.8 và AC50 đổi sang Điều hành, Kế toán khoan sâu tới KD06 (RSD KD06 R01), vì Quản trị xem được mọi khoản ở KT01 (RSD KT01 1.4, R01). (3) E1.6: chỉ Kinh doanh và Quản trị hệ thống mở được KD06 chỉ xem. L3.3: Mở lại yêu cầu do người phụ trách hoặc Quản trị hệ thống (RSD KD06 R22). (4) Bỏ E5.5 (đợt không có hạn): KT01 bắt buộc nhập hạn mọi đợt (RSD KT01 5.2); mã không dùng lại. (5) AC07 sửa tổng: 15 lần gửi = 14 Đã gửi + 1 Gửi lỗi, cùng cách đếm với RSD KD10 AC30. AC17 dẫn E2.4 thay E2.5. (6) Dẫn phiên bản: KD09 v1.3, KD10 v1.2, KD05 v1.4, KD06 v1.5, KD08 v1.5, DH03 v1.4, DH08 v2.8, KT01 v1.5, QT03 v1.1; sửa mục đầu, R08, 5.1.
 - **Thay đổi ở v1.1 (12/11/2026).** Quyết định (4)–(7): bảng quyền 1.4 và R01 viết lại, bỏ phạm vi “chỉ Booking mình phụ trách” (bỏ luồng Kinh doanh chỉ xem của mình ở QT07, QT09, E2.4 và hai ảnh tương ứng; L2.4 cũ thành L2.3) và trang không có quyền (E8.3 đổi thành tài khoản bị khóa); bỏ lối vào từ KD09 (luồng, ảnh, ngoại lệ và ghi nhớ tham số ở R14); R07 và 5.1 dẫn trường nguồn tạo của KD06; R08 và 5.1 dẫn RSD DH08 v2.6. Menu Báo cáo của mọi vai trò có đủ bảy báo cáo; dựng lại mọi ảnh. AC01–AC05, AC11 viết lại.
 - **Thay đổi ở v1.0.** Bản đầu tiên.
@@ -430,13 +431,14 @@ QT06 (thống kê Survey và chiến dịch email) bỏ khỏi phạm vi theo C3
 
 | Báo cáo | Mốc lọc của ô Kỳ | Mặc định | Bộ lọc khác (mặc định Tất cả) |
 |---|---|---|---|
-| QT07 | Ngày kết thúc Tour = ngày về của Booking (quyết định 12/11/2026) | Tháng trước | Khách hàng; Người phụ trách (Booking); Nhóm theo: Không nhóm, Người phụ trách, Khách hàng |
-| QT08 | Thời điểm tạo yêu cầu Tour | 90 ngày qua | Người phụ trách (yêu cầu); Cách tạo hành trình; Nhóm theo: Người phụ trách, Cách tạo hành trình |
-| QT09 | Ngày đóng lần đầu của hồ sơ Tour (RSD DH08 R16) | Tháng trước | Khách hàng; Người phụ trách (danh sách nhóm Kinh doanh phụ trách Booking và Điều hành phụ trách hồ sơ) |
-| QT10 | Không có kỳ: tính tại hôm nay. Ô Hạn đợt lọc đợt theo khoảng hạn | Hạn đợt Tất cả | Mục Phải thu hoặc Phải trả; Khách hàng hoặc NCC; Tour Code; Nhóm tuổi nợ |
+| QT07 | Ngày kết thúc Tour = ngày về của Booking (quyết định 12/11/2026) | Tháng trước | Khách hàng (nhiều); Người phụ trách (Booking, nhiều); Nhóm theo: Không nhóm, Người phụ trách, Khách hàng |
+| QT08 | Thời điểm tạo yêu cầu Tour | 90 ngày qua | Người phụ trách (yêu cầu, nhiều); Cách tạo hành trình; Nhóm theo: Người phụ trách, Cách tạo hành trình |
+| QT09 | Ngày đóng lần đầu của hồ sơ Tour (RSD DH08 R16) | Tháng trước | Khách hàng (nhiều); Người phụ trách (nhiều; danh sách nhóm Kinh doanh phụ trách Booking và Điều hành phụ trách hồ sơ, chọn được người của cả hai nhóm) |
+| QT10 | Không có kỳ: tính tại hôm nay. Ô Hạn đợt lọc đợt theo khoảng hạn | Hạn đợt Tất cả | Mục Phải thu hoặc Phải trả; Khách hàng hoặc NCC (nhiều); Tour Code; Nhóm tuổi nợ |
 | QT11 | Thời điểm gửi lần đặt | 90 ngày qua | NCC (nhiều); Loại dịch vụ |
-| QT12 | Ngày Tour của sự cố; ngày của khoản chi phí phát sinh | Tháng trước | Tour Code (tìm); Điều hành phụ trách; công tắc |
+| QT12 | Ngày Tour của sự cố; ngày của khoản chi phí phát sinh | Tháng trước | Tour Code (tìm); Điều hành phụ trách (nhiều, có Chưa giao); công tắc |
 
+- Bộ lọc “(nhiều)” là bộ lọc chọn nhiều (CGD K2.02): dòng khớp khi có bất kỳ giá trị đã chọn; các bộ lọc khác nhau kết hợp theo “và” (CGD K2.05) (người dùng chốt 26/11/2026).
 - Kỳ chọn nhanh tính theo lịch Asia/Ho_Chi_Minh; “90 ngày qua” gồm hôm nay và 89 ngày trước; Quý theo quý dương lịch.
 - Khoảng tùy chọn tối đa 24 tháng (giới hạn tải); kiểm tra theo E8.5.
 - Ô Kỳ luôn ghi tên mốc (“Kỳ kết thúc Tour”, “Kỳ tạo yêu cầu”, “Kỳ đóng Tour”, “Kỳ gửi lần đặt”, “Kỳ phát sinh”).
@@ -560,10 +562,10 @@ QT06 (thống kê Survey và chiến dịch email) bỏ khỏi phạm vi theo C3
 | QT11 | Mỗi NCC một dòng | Mỗi lần đặt một dòng như W17 |
 | QT12 | Mỗi Tour một dòng | Mỗi sự cố và mỗi khoản một dòng |
 
-- Mỗi trang có dòng đầu ghi tên báo cáo, bộ lọc, phạm vi, thời điểm tính. Số tiền xuất dạng số kèm cột loại tiền; không xuất số ≈ VND (R04).
+- Mỗi trang có dòng đầu ghi tên báo cáo, bộ lọc, phạm vi, thời điểm tính; bộ lọc chọn nhiều ghi đủ tên các giá trị đã chọn (“Khách hàng: Hanse Reisen KG, Nordic Explorer AB”). Số tiền xuất dạng số kèm cột loại tiền; không xuất số ≈ VND (R04).
 - Tên tệp `<mã báo cáo>_<tên ngắn>_<từ ngày>_<đến ngày>.xlsx` (QT10: `QT10_Cong-no_<hôm nay>.xlsx`). Hệ thống không lưu tệp sau khi tải.
 - Trang Chi tiết tối đa 50.000 dòng; vượt thì khóa kèm lý do (E8.7).
-- Mỗi lần xuất thành công ghi một mục QT03: thao tác Xuất tệp (nhạy cảm), đối tượng “Báo cáo QTxx”, bộ lọc, số dòng, tên tệp (RSD QT03 R01, R14).
+- Mỗi lần xuất thành công ghi một mục QT03: thao tác Xuất tệp (nhạy cảm), đối tượng “Báo cáo QTxx”, bộ lọc (đủ các giá trị đã chọn), số dòng, tên tệp (RSD QT03 R01, R14).
 - Mỗi lần bấm có mã yêu cầu; bấm lặp khi đang xuất không tạo tệp thứ hai.
 
 ### R14. Ghi nhớ bộ lọc và ngữ cảnh
@@ -613,8 +615,8 @@ Báo cáo chỉ có trường lọc; giá trị mặc định ở R02.
 |---|---|---|---|---|
 | Thanh lọc | Kỳ · chọn nhanh | Có (trừ QT10) | Theo R02 | Một giá trị |
 | Thanh lọc | Kỳ · khoảng tùy chọn | Không | Trống | dd/mm/yyyy; Từ ≤ Đến; tối đa 24 tháng (E8.5) |
-| Thanh lọc | Khách hàng, NCC | Không | Tất cả | Chọn từ danh sách, gõ để tìm; NCC chọn nhiều |
-| Thanh lọc | Người phụ trách | Không | Tất cả | Tài khoản QT01, kể cả ngừng hoạt động |
+| Thanh lọc | Khách hàng, NCC | Không | Tất cả | Chọn nhiều từ danh sách (CGD K2.02), gõ để tìm; khớp khi có bất kỳ giá trị đã chọn (Khách hàng: người dùng chốt 26/11/2026) |
+| Thanh lọc | Người phụ trách, Điều hành phụ trách | Không | Tất cả | Chọn nhiều (CGD K2.02 “Người”): tài khoản QT01, kể cả ngừng hoạt động; khớp khi có bất kỳ người đã chọn; QT12 có thêm Chưa giao (E7.5) (người dùng chốt 26/11/2026) |
 | Thanh lọc | Tour Code | Không | Tất cả | Từ 3 ký tự, gợi ý theo mã |
 | Thanh lọc | Loại dịch vụ, Cách tạo hành trình, Nhóm tuổi nợ, Hạn đợt | Không | Tất cả | Giá trị trong R06–R11 |
 | Thanh lọc | Nhóm theo | Có (QT07, QT08) | QT07: Không nhóm; QT08: Người phụ trách | Giá trị trong R02 |
@@ -687,3 +689,4 @@ Báo cáo không gửi email hay tài liệu ra ngoài hệ thống.
 | AC52 | Booking 51.710 EUR có lịch thanh toán 50.000 EUR lưu kèm lý do lệch, đã thu 15.513 EUR; mở QT07 | Dòng ghi “còn 34.487,00 EUR” theo KT01 (các đợt), không phải 36.197,00 EUR (giá trị − đã thu) (R06; RSD KT01 R05; Q-RS21) |
 | AC53 | 6 yêu cầu đã hủy với lý do “Giá không phù hợp”; Kinh doanh đổi tên lý do này ở QT05 thành “Giá cao hơn ngân sách”; mở QT08 | Khối Lý do hủy và Danh sách yêu cầu hiện “Giá cao hơn ngân sách” với 6 yêu cầu, không còn tên cũ, không tách thành hai nhóm (R03, R07, E3.4; Q-RS22) |
 | AC54 | Yêu cầu Đã có Booking theo v1 (Chốt) có v2 lưu ở chế độ điều chỉnh, chưa Chuyển sang Điều hành; mở Danh sách yêu cầu của QT08 | Cột Báo giá ghi “v1 · Chốt” như KD05, không phải v2 (R07; RSD KD05 R03; Q-RS17) |
+| AC55 | QT07 kỳ 10/2026: Khách hàng chọn Hanse Reisen KG và Nordic Explorer AB; sau đó Người phụ trách chọn Lê Thu Hà và Phạm Thanh Tùng; xuất Excel | Nút ghi “Khách hàng: Hanse Reisen KG, Nordic Explorer AB”, “Người phụ trách: Lê Thu Hà, Phạm Thanh Tùng”; bảng chỉ còn Booking của một trong các khách đã chọn, rồi chỉ Booking khớp cả hai bộ lọc; dòng đầu của tệp và mục QT03 ghi đủ hai khách, hai người; Xóa bộ lọc đưa cả hai về Tất cả (R02, R13, 5.2; CGD K2.02, K2.05; người dùng chốt 26/11/2026) |

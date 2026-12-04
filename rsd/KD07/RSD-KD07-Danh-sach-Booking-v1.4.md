@@ -113,10 +113,10 @@ Bảng dưới là quyền mặc định (màn hoặc phần × thao tác) và g
 
 | Cột | Nội dung | Khi nào hiện |
 |---|---|---|
-| Booking | Mã Booking (đậm, màu liên kết); dòng dưới là ngày tạo | Luôn hiện |
+| Booking | Mã Booking (đậm, màu liên kết); không có dòng phụ ngày tạo (người dùng chốt 27/11/2026: chỉ giữ dòng phụ cần thiết); dòng mờ ghi trạng thái mới và “Không còn khớp bộ lọc” ở dòng dưới (R09) | Luôn hiện |
 | Khách hàng | Tên khách và nhãn Cá nhân hoặc Doanh nghiệp; dòng dưới là người liên hệ và quốc gia. Khi có cột Phụ trách thì bỏ nhãn loại khách để dòng không xuống hàng | Luôn hiện |
 | Khởi hành | Ngày khởi hành – ngày kết thúc; dòng dưới là số ngày đêm và số khách | Luôn hiện |
-| Giá trị | Giá trị Booking và loại tiền; dòng dưới là yêu cầu và phiên bản nguồn (`YC-… · v3`) | Luôn hiện |
+| Giá trị | Giá trị Booking và loại tiền; không có dòng phụ yêu cầu và phiên bản nguồn (người dùng chốt 27/11/2026; xem ở KD08) | Luôn hiện |
 | Hồ sơ Tour | Tour Code (bấm mở DH08) kèm trạng thái hồ sơ (R03) | Luôn hiện |
 | Còn phải thu | Số còn phải thu; dòng dưới là đợt chưa thu sớm nhất: tên đợt, hạn, tình trạng đợt và số ngày còn lại hoặc quá hạn. Hoặc Đã thu đủ; “Phát sinh · …” khi mọi đợt đã thu đủ mà còn khoản Phát sinh; Đã thu đủ kèm chỉ báo Tiền thừa; “— Chưa có lịch thanh toán”; “Chưa có dữ liệu công nợ”. Booking Đã hủy: số đã thu kèm Chờ điều chỉnh hoặc Đã điều chỉnh, có thể là Cần hoàn (R04) | Luôn hiện |
 | Phụ trách | Người phụ trách Booking | Khi chip Của tôi tắt |

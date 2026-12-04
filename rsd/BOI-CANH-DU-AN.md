@@ -122,7 +122,7 @@ BOI-CANH > RSD bản mới nhất > `docs/flows/` (coi như lịch sử, không 
 | Mốc ghi nhận doanh thu | QT07 lọc kỳ theo ngày kết thúc Tour (ngày về của Booking); doanh thu chính thức là doanh thu VND của phiên bản quyết toán Hiện hành; chưa quyết toán thì ghi Chưa quyết toán, không coi là 0 (RSD QT07-QT12 R06) | Doanh thu dự kiến |
 | Chốt Booking (báo cáo) | Yêu cầu Tour đã từng tạo Booking, kể cả Booking sau đó hủy; khác trạng thái Đã có Booking (RSD QT07-QT12 R07) | Tỷ lệ thắng |
 | Nhóm tuổi nợ | Còn hạn, Đến hạn (ngưỡng Đến hạn), Quá hạn 1–30, 31–60, 61–90, trên 90 ngày; tính theo đợt chưa tất toán tại hôm nay (RSD QT07-QT12 R09) | Aging |
-| Dạng xem · Bảng, Kanban, Lịch | Cách trình bày cùng một danh sách; chọn ở bộ chuyển cuối hàng chip. Kanban: cột là trạng thái của đối tượng. Lịch: thanh theo khoảng ngày (tháng, tuần) hoặc dòng thời gian theo người phụ trách (RSD KD05 v1.4, DH07 v1.7) | Chế độ xem, view |
+| Dạng xem · Bảng, Kanban, Lịch | Cách trình bày cùng một danh sách; chọn ở các nút biểu tượng cuối thanh công cụ (CGD K3.09, bổ sung 27/11/2026). Kanban: cột là trạng thái của đối tượng. Lịch: thanh theo khoảng ngày (tháng, tuần) hoặc dòng thời gian theo người phụ trách (RSD KD05 v1.4, DH07 v1.7) | Chế độ xem, view |
 | Dạng xem đã lưu | Bộ lọc, sắp xếp và cột một người dùng lưu lại để mở nhanh, riêng từng người; chip của RSD là dạng xem có sẵn (K3) | Bộ lọc chung |
 
 ## Nền tảng và định dạng
@@ -386,7 +386,7 @@ Người dùng chốt, thay quyết định 12/11/2026 “giường phụ là ch
 - Giường phụ là giường cho **trẻ em**, độc lập với số giường tiêu chuẩn của phòng; số giường phụ **không đổi số phòng**: số phòng đôi = làm tròn lên ((người lớn − phòng đơn) ÷ 2), sau khi tự xếp phòng đơn cho người lớn lẻ; số phòng = phòng đơn + phòng đôi (ví dụ 6 người lớn, 2 trẻ, 2 giường phụ → 3 phòng đôi, 3 phòng).
 - Bỏ phòng ba người lớn: người lớn chỉ ở phòng đôi hoặc phòng đơn.
 - Giường phụ là số nguyên ≥ 0, không quá số trẻ em (lỗi “Giường phụ không quá số trẻ em”, chặn lưu và tính); nhiều hơn số phòng đôi thì chỉ cảnh báo.
-- Tính giá cộng cả hai: trẻ em theo chính sách trẻ em của hợp đồng, và khoản giường phụ = số giường phụ × giá đi kèm Giường phụ của đêm. Tiền khoản giường phụ chia đều cho mọi trẻ em; khoản phòng đôi chia đều cho người lớn ở phòng đôi; phụ thu phòng đơn không trừ khoản giường phụ (RSD KD06 R04, R13).
+- Khoản giường phụ = số giường phụ × giá đi kèm Giường phụ của đêm. Ở khách sạn, trẻ có giường phụ chỉ trả tiền giường phụ (khoản chia đều cho các trẻ có giường phụ), không tính thêm chính sách trẻ em; các trẻ còn lại tính theo chính sách trẻ em của hợp đồng; giường phụ dành cho trẻ lớn tuổi nhất trước (người dùng chốt 25/11/2026, thay “tính cộng cả hai” của 18/11/2026). Khoản phòng đôi chia đều cho người lớn ở phòng đôi; phụ thu phòng đơn không trừ khoản giường phụ (RSD KD06 R04, R13).
 - DH08 Tự xếp phòng không tạo phòng 3 người lớn; phòng đầu tiên có trẻ em được ghi chú “Giường phụ” (RSD DH08 L4.5).
 
 Mặc định áp theo Q3:

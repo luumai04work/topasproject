@@ -9,6 +9,8 @@
 - **Bổ sung 12/11/2026 (vai trò HDV).** Theo người dùng chốt 12/11/2026 (BOI-CANH Nền tảng và “Vai trò HDV”): màn của phòng HDV (HD01 Tour của tôi) thiết kế cho điện thoại. Thêm nhóm quy tắc **K7 · Màn điện thoại** (mục 14, đặt sau mục 13 để không đánh lại số mục) áp cho HD01 và cho CH01 khi mở trên điện thoại. Sửa mục 1 (phạm vi, mã màn), K0 (mở đầu: K0 cho màn máy tính; K0.01 ngoại lệ K7; K0.05 mục Tour của tôi; K0.06, K0.07 trang mặc định theo phòng; K0.09 nút về trang mặc định), U4.01, mục 13 (thêm dòng 24), Phụ lục A (A.12, CGD-AC151–AC163), Phụ lục B.
 - **Bổ sung 12/11/2026 (sau rà soát HD01).** K0.11: ngoại lệ đăng xuất khi HD01 còn bản chưa gửi trên máy (RSD HD01 E5.5, R08; RSD CH01 R11, E8.6). K7.06: danh sách RSD ghi tải một lần (RSD HD01 R02) thì không có Xem thêm. K7.11: ngoại lệ bản chưa gửi và Gửi lại của RSD HD01 R08. Viết lại CGD-AC156 (danh sách tải một lần của HD01) và CGD-AC161 (HD01 không có thao tác Hoàn tác, U2.03). Không đổi số quy tắc, số AC.
 - **Bổ sung 13/11/2026 (quyết định rà soát Q-RS09, `docs/rsd/QUYET-DINH-RA-SOAT-2026-11-13.md`).** K0.04: thêm ngoại lệ dán từ Excel vào lưới nhập (nhận dạng kiểu số); thêm CGD-AC164.
+- **Bổ sung 26/11/2026 (khung trang gọn hơn, người dùng chốt 26/11/2026).** K0.06: thanh trên không còn dòng “nhóm / màn” và không hiện chuỗi vai trò cạnh họ tên (vai trò chỉ trong menu tài khoản); nhóm menu đứng đầu dòng tiêu đề màn (K1.02). K1.02, K1.06, K1.08, K3.09: bộ chuyển dạng xem, nút Cột và nút Mật độ gom vào một nút **Dạng xem** ở cuối thanh công cụ. Không đổi số quy tắc, số AC; AC dẫn “nút Cột”, “nút Mật độ”, “bộ chuyển dạng xem” hiểu là các phần tương ứng trong menu Dạng xem.
+- **Bổ sung 27/11/2026 (người dùng chốt 27/11/2026).** K1.08: bỏ lựa chọn mật độ, mọi bảng dùng mật độ Thoáng (44 px, 60 px khi có dòng phụ); menu Dạng xem không còn phần Mật độ; K0.01 theo đó hạ từ 10 xuống 8 dòng thấy được ở 1280 × 800. K1.02, K3.09: bộ chuyển dạng xem (Bảng, Kanban, Lịch) ra khỏi menu Dạng xem, thành các nút biểu tượng có viền ở cuối thanh công cụ (tên dạng xem hiện khi rê chuột); menu Dạng xem chỉ còn phần Cột và chỉ hiện khi đang ở Bảng. Viết lại CGD-AC15, CGD-AC62, bỏ mật độ khỏi CGD-AC40. Không đổi số quy tắc, số AC.
 
 ## Mục lục
 
@@ -51,8 +53,8 @@
 |---|---|
 | Thông báo ngắn | Ô chữ hiện tạm ở góc phải dưới sau một thao tác (toast). Khác **Thông báo** (tin trong ứng dụng ở chuông, CH02) |
 | Phần đầu | Vùng trên cùng của màn hồ sơ: mã, trạng thái, thông tin chính, nút |
-| Thanh công cụ | Hàng trên bảng: ô tìm, nút bộ lọc, Dạng xem đã lưu, Cột, Mật độ, Xóa bộ lọc |
-| Hàng chip | Hàng dưới thanh công cụ: chip Của tôi, chip của RSD (dạng xem có sẵn), dòng ghi chú, bộ chuyển dạng xem |
+| Thanh công cụ | Hàng trên bảng: ô tìm, nút bộ lọc, Xóa bộ lọc, Dạng xem đã lưu, Dạng xem (Cột), bộ chuyển dạng xem |
+| Hàng chip | Hàng dưới thanh công cụ: chip Của tôi, chip của RSD (dạng xem có sẵn), dòng ghi chú |
 | Thanh hàng loạt | Thanh hiện khi chọn ít nhất một dòng, là nơi thao tác hàng loạt duy nhất |
 | Thanh lưu | Thanh dính đáy màn hồ sơ hoặc chân bảng trượt, hiện khi có thay đổi chưa lưu |
 | Dòng đang trỏ | Dòng có viền trỏ do phím ↑↓ hoặc do vừa mở; Enter mở dòng này |
@@ -68,7 +70,7 @@ Mã màn chưa có RSD dùng trong chuẩn: **CH01** Đăng nhập và Đổi m�
 
 K0 là khung của màn nội bộ trên máy tính. Màn điện thoại (K7.01) dùng khung thu gọn K7.04 thay K0.05, K0.06; các quy tắc K0 khác vẫn áp.
 
-**K0.01 · Thiết bị và cỡ màn hình.** Web trên máy tính để bàn, trình duyệt Chrome, Edge, Firefox, Safari bản hiện hành. Bố cục thiết kế cho vùng hiển thị từ 1280 × 800 px. Ở 1280 × 800, một màn danh sách hiện cùng lúc thanh trên, tiêu đề màn, thanh công cụ, hàng chip, tiêu đề cột và ít nhất 10 dòng ở mật độ Gọn mà không phải cuộn. Vùng hiển thị hẹp hơn 1280 px thì trang cuộn ngang, bố cục không đổi (riêng Kanban, Lịch theo ngoại lệ màn hẹp của RSD). Không có giao diện điện thoại, trừ các màn theo K7 (HD01; CH01 khi mở trên điện thoại).
+**K0.01 · Thiết bị và cỡ màn hình.** Web trên máy tính để bàn, trình duyệt Chrome, Edge, Firefox, Safari bản hiện hành. Bố cục thiết kế cho vùng hiển thị từ 1280 × 800 px. Ở 1280 × 800, một màn danh sách hiện cùng lúc thanh trên, tiêu đề màn, thanh công cụ, hàng chip, tiêu đề cột và ít nhất 8 dòng (mật độ Thoáng, K1.08; bổ sung 27/11/2026, trước là 10 dòng ở mật độ Gọn) mà không phải cuộn. Vùng hiển thị hẹp hơn 1280 px thì trang cuộn ngang, bố cục không đổi (riêng Kanban, Lịch theo ngoại lệ màn hẹp của RSD). Không có giao diện điện thoại, trừ các màn theo K7 (HD01; CH01 khi mở trên điện thoại).
 
 **K0.02 · Ngôn ngữ.** Mọi chữ của giao diện là tiếng Việt. Ngôn ngữ phục vụ đoàn, ngôn ngữ mẫu email, ngôn ngữ proposal là dữ liệu, không đổi ngôn ngữ giao diện.
 
@@ -229,7 +231,7 @@ Email, điện thoại chỉ tìm ở nhóm Khách hàng (với `KD03.xem`) và 
 
 **U3.01 · Những gì được nhớ.** Theo người dùng và màn (với bảng trong hồ sơ: theo người dùng, màn và tab, không theo từng hồ sơ):
 - chip Của tôi; chip của RSD đang chọn; mọi bộ lọc trên thanh công cụ, kể cả bộ lọc thêm qua “+ Bộ lọc”;
-- sắp xếp; cột hiện, thứ tự cột, độ rộng cột; mật độ;
+- sắp xếp; cột hiện, thứ tự cột, độ rộng cột;
 - dạng xem đang dùng (Bảng, Kanban, Lịch) cùng mốc, tháng hay tuần, độ rộng dòng thời gian, cột Kanban thu gọn;
 - dạng xem đã lưu đang dùng;
 - lựa chọn riêng do RSD ghi (nhóm đang xem ở QT05, tab đang mở ở KT01), trạng thái thu gọn của menu trái.
@@ -286,9 +288,9 @@ Email, điện thoại chỉ tìm ở nhóm Khách hàng (với `KD03.xem`) và 
 **K1.01 · Phạm vi.** Áp cho mọi bảng danh sách bản ghi: màn danh sách (KD01, KD03, KD05, KD07, DH01, DH02, DH04, DH06, DH07, KT01, QT01, QT03, QT04, QT05, bảng của QT07–QT12) và bảng danh sách trong tab hồ sơ (ví dụ DH08.3 Đặt dịch vụ, KD04.3 Yêu cầu & Booking). Không áp cho lưới nhập liệu (lưới hành trình KD06, bảng giá ma trận DH03, phân phòng, quyết toán DH08) và bảng tóm tắt trong hộp thoại, bảng trượt (danh sách nơi đang dùng, lịch sử). Bảng trong tab có ít chức năng hơn khi RSD ghi rõ; phân trang chỉ hiện khi có hơn 50 dòng.
 
 **K1.02 · Bố cục.** Từ trên xuống:
-1. **Tiêu đề màn**: tên màn; bên phải là nút chính của màn (+ Thêm …) và Xuất Excel.
-2. **Thanh công cụ**: ô tìm; các nút bộ lọc (K2); “+ Bộ lọc”; Xóa bộ lọc (khi có); bên phải: Dạng xem đã lưu (K3), Cột, Mật độ.
-3. **Hàng chip**: chip Của tôi (K2.06); chip của RSD (K3.01), mỗi chip có số; bên phải là dòng ghi chú “1–50 / 1.284 · Sắp theo Thời gian đi ↑” và bộ chuyển dạng xem (K3.09).
+1. **Tiêu đề màn**: nhóm menu rồi tên màn, “Kinh doanh / Yêu cầu Tour” (tên nhóm chữ thường màu xám, tên màn đậm; bổ sung 26/11/2026); bên phải là nút chính của màn (+ Thêm …) và Xuất Excel.
+2. **Thanh công cụ**: ô tìm; các nút bộ lọc (K2); “+ Bộ lọc”; Xóa bộ lọc (khi có); bên phải: Dạng xem đã lưu (K3), **Dạng xem**, rồi bộ chuyển dạng xem (K3.09, chỉ màn có nhiều dạng). Nút Dạng xem chỉ hiện khi đang ở dạng Bảng và mở menu Cột (K1.06) (bổ sung 26/11/2026, 27/11/2026). Bộ chuyển dạng xem là các nút biểu tượng có viền, mỗi dạng một nút (Bảng, Kanban, Lịch), nút của dạng đang xem ở trạng thái đang chọn; tên dạng hiện khi rê chuột.
+3. **Hàng chip**: chip Của tôi (K2.06); chip của RSD (K3.01), mỗi chip có số; bên phải là dòng ghi chú “1–50 / 1.284 · Sắp theo Thời gian đi ↑”.
 4. **Bảng**: cột ô chọn (khi có, K1.12), cột mã, các cột của RSD, cột ⋯ (khi có, K1.11).
 5. **Chân bảng**: phân trang (K1.09).
 
@@ -304,7 +306,7 @@ Email, điện thoại chỉ tìm ở nhóm Khách hàng (với `KD03.xem`) và 
 - Đổi sắp xếp về trang 1; dòng ghi chú ở hàng chip nêu cách sắp hiện tại.
 
 **K1.06 · Ẩn hiện, thứ tự, độ rộng cột.**
-- Nút **Cột** mở danh sách mọi cột của bảng, mỗi cột một ô tích (hiện/ẩn) và tay kéo ⋮⋮ để đổi thứ tự; cột mã có ô tích khóa. Danh sách có liên kết “Khôi phục mặc định” đưa cột, thứ tự, độ rộng về mặc định của RSD.
+- Phần **Cột** của menu Dạng xem (K1.02) là danh sách mọi cột của bảng, mỗi cột một ô tích (hiện/ẩn) và tay kéo ⋮⋮ để đổi thứ tự; cột mã có ô tích khóa. Danh sách có liên kết “Khôi phục mặc định” đưa cột, thứ tự, độ rộng về mặc định của RSD.
 - Kéo tiêu đề cột sang trái, phải trên bảng cũng đổi thứ tự.
 - Kéo mép phải tiêu đề cột đổi độ rộng, trong khoảng 60–600 px; nhấp đúp mép tiêu đề thì cột vừa với nội dung dài nhất của trang đang xem (không quá 600 px).
 - Cột ẩn sẵn: cột RSD liệt kê là “ẩn mặc định” hoặc cột có trong tệp Excel của RSD mà bảng mặc định không hiện; người dùng bật được ở nút Cột.
@@ -312,7 +314,7 @@ Email, điện thoại chỉ tìm ở nhóm Khách hàng (với `KD03.xem`) và 
 
 **K1.07 · Cột tự ẩn theo ngữ cảnh RSD.** Cột mà RSD ghi “chỉ hiện khi…” để không lặp thông tin (cột Phụ trách khi chip Của tôi bật; cột Trạng thái ở chip của một trạng thái) vẫn tự ẩn trong ngữ cảnh đó, bất kể lựa chọn cột của người dùng. Trong nút Cột, cột đó hiện mờ kèm lý do (“Ẩn khi chip Của tôi bật”). Ra khỏi ngữ cảnh thì cột trở lại theo lựa chọn của người dùng.
 
-**K1.08 · Mật độ.** Hai mức: **Gọn** (mặc định) và **Thoáng**. Gọn: dòng một tầng chữ cao 36 px, dòng có dòng phụ cao 52 px. Thoáng: 44 px và 60 px. Mật độ nhớ theo người dùng và màn.
+**K1.08 · Mật độ.** Mọi bảng dùng một mật độ, **Thoáng**: dòng một tầng chữ cao 44 px, dòng có dòng phụ cao 60 px. Người dùng không chọn mật độ (bổ sung 27/11/2026; trước có hai mức Gọn 36/52 px và Thoáng, chọn ở menu Dạng xem).
 
 **K1.09 · Phân trang máy chủ.**
 - 50 dòng mỗi trang; người dùng không đổi được cỡ trang. Máy chủ trả đúng trang đang xem cùng tổng số dòng khớp và số trên các chip.
@@ -454,7 +456,7 @@ Email, điện thoại chỉ tìm ở nhóm Khách hàng (với `KD03.xem`) và 
 
 **K3.09 · Dạng xem Bảng, Kanban, Lịch.**
 - Màn có nhiều dạng xem theo BOI-CANH: KD05 Bảng, Kanban (ba trạng thái yêu cầu), Lịch (thời gian đi); DH07 Bảng, Kanban (trạng thái hồ sơ), Lịch (theo người phụ trách hoặc tháng); KD07 Bảng, Lịch (ngày khởi hành hoặc hạn thanh toán). Màn khác chỉ có Bảng và không hiện bộ chuyển dạng xem.
-- Bộ chuyển dạng xem ở cuối hàng chip, chỉ hiện các dạng màn có. Lần đầu là Bảng; dạng xem cuối được nhớ (U3.01).
+- Bộ chuyển dạng xem là các nút biểu tượng có viền ở cuối thanh công cụ (K1.02; bổ sung 27/11/2026, trước nằm trong menu Dạng xem, trước nữa ở cuối hàng chip), chỉ có các dạng màn có. Lần đầu là Bảng; dạng xem cuối được nhớ (U3.01).
 - Mọi dạng dùng chung ô tìm, Của tôi, bộ lọc, quyền và đích khi bấm; đổi dạng không mất bộ lọc, có bỏ mọi lựa chọn dòng. Ở Kanban các chip trạng thái ẩn (cột thay chip), chip đang chọn được giữ và áp lại khi về Bảng hoặc Lịch; số đếm cột Kanban bằng số trên chip tương ứng.
 - Bấm thẻ Kanban hoặc thanh Lịch giống bấm dòng.
 - Kanban, Lịch chỉ để xem: không kéo thả, không đổi trạng thái, không ô chọn, không thao tác hàng loạt; thao tác tại chỗ RSD đã có trên dòng mà không đổi trạng thái (ô Phụ trách của DH07) được giữ trên thẻ Kanban. Kéo thẻ hoặc thanh không làm gì.
@@ -744,7 +746,7 @@ Mỗi AC là một scenario chạy qua trình duyệt, mã scenario là mã AC. 
 | CGD-AC164 | K0.04 (ngoại lệ dán) | Dán từ Excel vào lưới DH05.2: dòng VND bốn ô “1.650.000”, “1,650,000”, “1650000”, “1.650.000,5”; dòng USD ba ô “1,650.50”, “1.650,50”, “72,5”; rồi gõ tay “1,5” vào ô USD | VND: ba ô đầu nhận 1.650.000 ₫, ô thứ tư lỗi tại ô (VND không có số lẻ). USD: 1.650,50; 1.650,50; 72,50. Gõ tay “1,5”: 1,50 USD (dấu phẩy là thập phân) |
 | CGD-AC13 | K0.10 | Mở KD06 của YC-2611-0031; mở KD05 | Tiêu đề tab “YC-2611-0031 · Yêu cầu Tour · TOPAS”; “Yêu cầu Tour · TOPAS” |
 | CGD-AC14 | K0.11 | Đăng xuất khi không có thay đổi chưa lưu | Về trang Đăng nhập ngay, không hộp thoại |
-| CGD-AC15 | K0.01 | Mở KD05 bộ dữ liệu lớn ở 1280 × 800, mật độ Gọn | Thấy thanh trên, tiêu đề, thanh công cụ, hàng chip, tiêu đề cột và ít nhất 10 dòng mà không cuộn |
+| CGD-AC15 | K0.01 | Mở KD05 bộ dữ liệu lớn ở 1280 × 800 (viết lại 27/11/2026) | Thấy thanh trên, tiêu đề, thanh công cụ, hàng chip, tiêu đề cột và ít nhất 8 dòng mà không cuộn |
 | CGD-AC150 | K0.11, K4.09 | KD04 có 1 thay đổi chưa lưu (Ghi chú “abc”); tiến giờ để phiên hết hạn (RSD CH01 R04); bấm mục Khách hàng ở menu trái, chọn Lưu ở hộp thoại K4.09 | Không chuyển sang trang Đăng nhập; hộp thoại đóng; vẫn ở KD04, Ghi chú vẫn “abc”, thanh lưu vẫn hiện; banner đỏ báo phiên đã hết hạn kèm liên kết Đăng nhập ở thẻ mới; lịch sử KD04 không có mục mới. Đăng nhập ở thẻ mới rồi bấm Lưu ở thẻ cũ thì lưu thành công |
 
 ### A.2 · U1 Tìm nhanh
@@ -788,7 +790,7 @@ Mỗi AC là một scenario chạy qua trình duyệt, mã scenario là mã AC. 
 
 | Mã | Quy tắc | Tình huống | Kết quả |
 |---|---|---|---|
-| CGD-AC40 | U3.01, U3.02 | Ở KD05: chọn chip Đã hủy, bộ lọc Thời gian đi Tháng sau, sắp theo Số khách giảm, ẩn cột Cập nhật, mật độ Thoáng, dạng Kanban; đăng xuất; đăng nhập ở trình duyệt khác; mở KD05 từ menu | Mọi lựa chọn trên giữ nguyên |
+| CGD-AC40 | U3.01, U3.02 | Ở KD05: chọn chip Đã hủy, bộ lọc Thời gian đi Tháng sau, sắp theo Số khách giảm, ẩn cột Cập nhật, dạng Kanban; đăng xuất; đăng nhập ở trình duyệt khác; mở KD05 từ menu | Mọi lựa chọn trên giữ nguyên |
 | CGD-AC41 | U3.03 | Ở KD05 gõ “muller”, sang trang 2, rồi mở màn khác và mở lại KD05 từ menu | Ô tìm trống, trang 1; bộ lọc, chip đã nhớ vẫn áp |
 | CGD-AC42 | U3.04 | Kinh doanh và Quản trị lần đầu mở KD05 | Kinh doanh: chip Của tôi bật, chip Đang xử lý, dạng Bảng. Quản trị: chip Của tôi tắt |
 | CGD-AC43 | U3.05, U3.06 | A lọc KD05 (chip Đã hủy, Thời gian đi Tháng sau, sắp Số khách, trang 2) rồi gửi URL; B (đã nhớ chip Đang xử lý) mở URL; sau đó B mở KD05 từ menu | B thấy đúng chip Đã hủy, Tháng sau, sắp Số khách, trang 2; mở từ menu thì B thấy lại chip Đang xử lý của mình |
@@ -820,7 +822,7 @@ Mỗi AC là một scenario chạy qua trình duyệt, mã scenario là mã AC. 
 | CGD-AC59 | K1.06 | Ẩn cột Cập nhật, kéo cột Số khách lên ngay sau cột Yêu cầu, kéo rộng cột Khách hàng thành 320 px; tải lại trang | Ba thay đổi còn nguyên; ô tích của cột Yêu cầu khóa; Khôi phục mặc định đưa cả ba về mặc định |
 | CGD-AC60 | K1.06 | Kéo mép cột về 20 px | Cột dừng ở 60 px |
 | CGD-AC61 | K1.07 | Chip Của tôi bật; mở nút Cột | Cột Phụ trách không hiện trên bảng; trong nút Cột mục Phụ trách mờ kèm “Ẩn khi chip Của tôi bật”; tắt chip thì cột hiện |
-| CGD-AC62 | K1.08 | Mở danh sách lần đầu; chọn Thoáng; đăng xuất, đăng nhập lại | Lần đầu mật độ Gọn (dòng một tầng cao 36 px); sau đó Thoáng được giữ (44 px) |
+| CGD-AC62 | K1.08 | Mở một danh sách; mở menu Dạng xem (viết lại 27/11/2026) | Dòng một tầng cao 44 px, dòng có dòng phụ cao 60 px (Thoáng); menu không có phần Mật độ |
 | CGD-AC63 | K1.09 | Bộ dữ liệu lớn 120 dòng | Ba trang 50, 50, 20; ghi chú “1–50 / 120”; sang trang 3 ghi “101–120 / 120”; đổi bộ lọc khi đang ở trang 3 thì về trang 1 |
 | CGD-AC64 | K1.10 | Bấm vào ô Khách hàng của một dòng | Mở hồ sơ của dòng; không có nút “Mở” hay “Xem” trên dòng |
 | CGD-AC65 | K1.11 | Danh sách có dòng có thao tác phụ và dòng không có; người dùng không có quyền một thao tác phụ | Dòng có thao tác hiện ⋯ chỉ gồm thao tác người dùng có quyền; dòng không có thao tác phụ không có ⋯ |
@@ -970,9 +972,9 @@ Mỗi AC là một scenario chạy qua trình duyệt, mã scenario là mã AC. 
 | K1 | Sắp mọi cột, Shift sắp nhiều cột | K1.05 | AC56–AC58 |
 | K1 | Ẩn/hiện, đổi thứ tự, đổi rộng cột | K1.06, K1.07 | AC59–AC61 |
 | K1 | Ghim cột mã | K1.04 | AC55, AC59 |
-| K1 | Lưu theo người dùng | K1.06, U3.01 | AC40, AC59, AC62 |
+| K1 | Lưu theo người dùng | K1.06, U3.01 | AC40, AC59 |
 | K1 | Header và cột đầu dính | K1.03 | AC55 |
-| K1 | Mật độ mặc định Gọn | K1.08 | AC62 |
+| K1 | Một mật độ Thoáng, không chọn (bổ sung 27/11/2026) | K1.08 | AC62 |
 | K1 | Phân trang máy chủ 50 dòng | K1.09 | AC63 |
 | K1 | Menu ⋯ trên dòng | K1.11 | AC65 |
 | K1 | “Chọn tất cả n dòng khớp” | K1.12–K1.14 | AC66–AC69 |

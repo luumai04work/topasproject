@@ -118,3 +118,7 @@ Theo quy tắc “tài liệu chưa rõ thì chọn cách đọc giữ mọi câ
 - **Cách tính không hợp đơn vị** (dữ liệu cũ hoặc gọi API): Theo số phòng với dịch vụ không theo phòng tính làm tròn lên (N ÷ 2) đơn vị, không có phòng đơn; Theo số khách với dịch vụ theo phòng tính N phòng. Màn KD02.2 đã đặt lại cách tính khi đổi dịch vụ (ticket 28), nên chỉ là để API không lỗi.
 - **Phụ thu Cộng dồn khác căn cứ** ở KD02: tính theo căn cứ của chính nó trên cả dòng (BO-TINH-GIA mục 2 ý 16): mỗi khách × N (dòng theo khách: số lượng), mỗi phòng × số phòng, mỗi đơn vị × số lượng, mỗi đêm một lần; cộng vào Thành tiền, không vào Đơn giá.
 - **Bảng trượt Thêm dịch vụ** (L4.1 bước 3): giá tham khảo của mỗi dịch vụ theo cách tính mặc định của nó, ngày tham chiếu của ngày đang mở, số khách tham chiếu của thanh giá.
+
+## Ticket 115 · Sao chép Tour mẫu sang yêu cầu có giường phụ (26/11/2026)
+
+Người dùng yêu cầu 26/11/2026: dòng phòng do Tour mẫu đưa vào hành trình KD06.2 cũng tự gắn Giường phụ khi yêu cầu có giường phụ (RSD KD06 dòng thay đổi 26/11/2026, AC144). Câu cuối AC39 (“Hành trình KD06.2 sau khi sao chép có dòng phòng không kèm đi kèm; Kinh doanh thêm Giường phụ ở KD06.2”) đọc là: Tour mẫu không mang đi kèm (R05, không đổi); với yêu cầu không có giường phụ, dòng sao chép không có đi kèm và Kinh doanh tự thêm; với yêu cầu có giường phụ, KD06.2 gắn Giường phụ Đang dùng của phòng lúc sao chép. Đã ghi bổ sung vào AC39.

@@ -517,6 +517,15 @@ VI_DU_C = [
      'tuoi_tre': [8], 'hang_phong': 'Tiêu chuẩn', 'phong_don': 0, 'giuong_phu': 0, 'tien': 'VND', 'loai_tour': 'Inbound đoàn',
      'markup_hang_muc': {'Lưu trú': D('10')},
      'hanh_trinh': [('Hà Nội', [('LTH-STD', 'phong', 0, {'di_kem': [('LTH-GP', 'giuong_phu', 0)]})])]},
+    # Người dùng chốt 25/11/2026: trẻ có giường phụ chỉ trả tiền giường phụ.
+    {'ten': 'AC139 · 4 người lớn, 2 trẻ 6 và 10 tuổi, 2 giường phụ', 'khoi_hanh': d('15/03/2027'), 'nguoi_lon': 4,
+     'tuoi_tre': [6, 10], 'hang_phong': 'Tiêu chuẩn', 'phong_don': 0, 'giuong_phu': 2, 'tien': 'VND', 'loai_tour': 'Inbound đoàn',
+     'markup_hang_muc': {'Lưu trú': D('10')},
+     'hanh_trinh': [('Hà Nội', [('LTH-STD', 'phong', 0, {'di_kem': [('LTH-GP', 'giuong_phu', 0)]})])]},
+    {'ten': 'AC140 · 4 người lớn, 2 trẻ 6 và 10 tuổi, 1 giường phụ', 'khoi_hanh': d('15/03/2027'), 'nguoi_lon': 4,
+     'tuoi_tre': [6, 10], 'hang_phong': 'Tiêu chuẩn', 'phong_don': 0, 'giuong_phu': 1, 'tien': 'VND', 'loai_tour': 'Inbound đoàn',
+     'markup_hang_muc': {'Lưu trú': D('10')},
+     'hanh_trinh': [('Hà Nội', [('LTH-STD', 'phong', 0, {'di_kem': [('LTH-GP', 'giuong_phu', 0)]})])]},
 ]
 
 
@@ -693,6 +702,9 @@ def tinh_kd06(vd):
     # R04 · phòng. Giường phụ là giường cho trẻ em, không đổi số phòng (người dùng chốt 18/11/2026):
     # người lớn chỉ ở phòng đôi hoặc phòng đơn; giường phụ không quá số trẻ em.
     assert 0 <= gp <= len(tuoi), 'Giường phụ không quá số trẻ em'
+    # Trẻ có giường phụ (người dùng chốt 25/11/2026): ở khách sạn chỉ trả tiền giường phụ, không tính chính sách trẻ em;
+    # các trẻ còn lại tính theo chính sách trẻ em. Giường phụ dành cho trẻ lớn tuổi nhất trước (cách hiểu 20).
+    co_giuong = set(sorted(range(len(tuoi)), key=lambda i: (-tuoi[i], i))[:gp])
     le = nl - vd['phong_don']
     pd = vd['phong_don'] + (1 if le % 2 else 0)
     tu_xep = pd - vd['phong_don']
@@ -738,9 +750,10 @@ def tinh_kd06(vd):
                     sk = so_khach_chon(dk, nl, tong)
                     g_dk = [g for g in DONG_GIA if g.dv == dk.ma and g.hd == hd.ma and g.khach[0] <= sk <= g.khach[1]]
                     dg_dk = g_dk[0].gia[gn.ml]
-                    # Giường phụ cho trẻ em: chia đều cho mọi trẻ em của điều kiện, cộng thêm vào giá
-                    # trẻ em theo chính sách trẻ em (người dùng chốt 18/11/2026)
-                    tp_dk = [(('TE', i), 1, dg_dk * sl / len(tuoi)) for i in range(len(tuoi))]
+                    # Giường phụ của trẻ có giường phụ: chia đều cho các trẻ đó (người dùng chốt 25/11/2026); giường phụ
+                    # Cố định khi điều kiện không có giường phụ thì chia đều cho mọi trẻ em như trước
+                    nhan_gp = sorted(co_giuong) if co_giuong else list(range(len(tuoi)))
+                    tp_dk = [(('TE', i), 1, dg_dk * sl / len(nhan_gp)) for i in nhan_gp]
                     them(Khoan(n, ngay, dk, f'{hd.ma} · {gn.mua_txt()}', f'đi kèm {dv.ten}', f'{sl} giường × {tien(dg_dk, g_dk[0].tien)}',
                                g_dk[0].tien, dg_dk * sl, tp_dk, ref, di_kem=True))
                 if gp and not opt.get('di_kem'):
@@ -754,9 +767,12 @@ def tinh_kd06(vd):
                     nhan = 'phòng đơn' + (f' ({tu_xep} tự xếp)' if tu_xep else '')
                     them(Khoan(n, ngay, dv, hd_txt, nhan, f'{pd} {dv.don_vi.split("/")[0]} × {tien(dg, t)}', t, dg * pd,
                                [('DON', pd, dg)], ref, nhap, ghi_chu=cach_pd))
-                if tuoi:
+                khong_giuong = [i for i in range(len(tuoi)) if i not in co_giuong]
+                if khong_giuong:
                     tp, mo_ta, t = [], [], (gn.g.tien if gn else nt['tre_em'][1])
                     for i, a in enumerate(tuoi):
+                        if i in co_giuong:
+                            continue
                         if gn:
                             nh = nhom_cua(hd, a)
                             if i in free:
@@ -776,7 +792,7 @@ def tinh_kd06(vd):
                             p, m = nt['tre_em'][0], 'nhập tay'
                         tp.append((('TE', i), 1, p))
                         mo_ta.append(f'{a} t: {tien(p, t)} ({m})')
-                    them(Khoan(n, ngay, dv, hd_txt, 'trẻ em', f'{len(tuoi)} trẻ', t, sum(x[2] for x in tp), tp, ref, nhap,
+                    them(Khoan(n, ngay, dv, hd_txt, 'trẻ em', f'{len(khong_giuong)} trẻ', t, sum(x[2] for x in tp), tp, ref, nhap,
                                ghi_chu='; '.join(mo_ta)))
             elif cach == 'khach':
                 assert dv.can_cu == 'khach'

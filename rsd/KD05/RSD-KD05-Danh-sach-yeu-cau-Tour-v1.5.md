@@ -122,11 +122,11 @@ Quyền là cặp (màn, thao tác), gán cho vai trò ở QT02; bảng dưới 
 | Cột | Nội dung | Khi nào hiện |
 |---|---|---|
 | Ô chọn | Chọn dòng để chuyển phụ trách | Dòng người dùng được chuyển (R08) |
-| Yêu cầu | Mã yêu cầu (đậm, màu liên kết); dòng dưới là ngày tạo | Luôn hiện |
+| Yêu cầu | Mã yêu cầu (đậm, màu liên kết); không có dòng phụ ngày tạo (người dùng chốt 27/11/2026: chỉ giữ dòng phụ cần thiết; cột vẫn sắp theo ngày tạo). Dòng dưới chỉ có khi cần: nhãn Mới giao (R08), ghi chú của dòng mờ (R07, E4.2) | Luôn hiện |
 | Khách hàng | Tên khách và nhãn Cá nhân hoặc Doanh nghiệp; dòng dưới là người liên hệ của yêu cầu (doanh nghiệp) và quốc gia | Luôn hiện |
 | Thời gian đi | Ngày đi – ngày về; dòng dưới là số ngày đêm. Yêu cầu chưa chốt ngày ghi “Tháng mm/yyyy” và “chưa chốt ngày”. Yêu cầu Đã có Booking: thời gian của Booking (R15) | Luôn hiện |
 | Số khách | Số khách của yêu cầu; yêu cầu Đã có Booking: số khách của Booking (R15) | Luôn hiện |
-| Báo giá | Nhãn “vN · kết quả” của báo giá hiển thị: phiên bản hiện hành của Booking khi yêu cầu có Booking Hiệu lực, còn lại phiên bản mới nhất; dòng dưới là giá bán và loại tiền, ngày lưu phiên bản. Chưa có phiên bản: “— Chưa có báo giá” (R03) | Luôn hiện |
+| Báo giá | Nhãn “vN · kết quả” của báo giá hiển thị: phiên bản hiện hành của Booking khi yêu cầu có Booking Hiệu lực, còn lại phiên bản mới nhất; không có dòng phụ (người dùng chốt 27/11/2026: giá bán, ngày lưu xem ở KD06 và tệp Excel). Chưa có phiên bản: “— Chưa có báo giá” (R03) | Luôn hiện |
 | Phụ trách | Người phụ trách yêu cầu; người ngừng hoạt động (tài khoản bị khóa hoặc không còn vai trò Kinh doanh) ghi thêm “(ngừng hoạt động)” | Khi chip Của tôi tắt |
 | Trạng thái · Booking | Nhãn trạng thái (R02). Đã hủy: lý do hủy ở dòng dưới; hủy do Booking bị hủy thì lý do là “Booking đã hủy” kèm mã Booking. Đã có Booking: mã Booking Hiệu lực (bấm mở KD08); người không có quyền xem KD08 thấy mã dạng chữ (R01) | Ở chip Đã có Booking, Đã hủy, Tất cả |
 | Cập nhật | Ngày thay đổi gần nhất của yêu cầu hoặc phiên bản báo giá | Luôn hiện |
@@ -594,7 +594,7 @@ KD05 không gửi email hay tài liệu cho khách hoặc NCC. Thông báo chuy�
 |---|---|---|
 | AC01 | Kinh doanh mở Yêu cầu Tour lần đầu trong phiên | Chip Của tôi bật, chip Đang xử lý, sắp theo thời gian đi gần nhất, yêu cầu chưa chốt ngày ở cuối; không có cột Phụ trách và Trạng thái · Booking (W01) |
 | AC02 | Có 12 yêu cầu Đang xử lý, 23 Đã có Booking, 7 Đã hủy của người dùng | Chip ghi 12, 23, 7, 42; tổng ba chip bằng Tất cả (W01) |
-| AC03 | Yêu cầu có phiên bản v1 (Cần điều chỉnh) và v2 chưa ghi kết quả | Cột Báo giá ghi “v2 · Chưa có kết quả” kèm giá bán và ngày lưu của v2 (R03) |
+| AC03 | Yêu cầu có phiên bản v1 (Cần điều chỉnh) và v2 chưa ghi kết quả | Cột Báo giá ghi “v2 · Chưa có kết quả”; tệp Excel ghi giá bán và ngày lưu của v2 (R03) |
 | AC04 | Yêu cầu chưa có phiên bản báo giá | Cột ghi “— Chưa có báo giá”; khớp bộ lọc Kết quả báo giá Chưa có báo giá |
 | AC05 | Gõ “muller” (không dấu), tắt chip Của tôi, chip Tất cả | Hiện 6 yêu cầu của Müller Reisen GmbH, phần khớp được tô; chip 1 / 4 / 1 / 6; cột Phụ trách và Trạng thái · Booking hiện (W02) |
 | AC06 | Gõ email của người liên hệ Anna Schneider | Các yêu cầu của Müller Reisen GmbH hiện ra; email không hiện trên dòng (R04, 1.4) |
@@ -639,7 +639,7 @@ KD05 không gửi email hay tài liệu cho khách hoặc NCC. Thông báo chuy�
 | AC45 | Booking Hiệu lực BK-2610-0137 của YC-2610-0008 bị hủy ở KD08, rồi tải lại KD05 | YC-2610-0008 ở chip Đã hủy, lý do “Booking đã hủy” kèm BK-2610-0137; chip Đã có Booking giảm 1, Đã hủy tăng 1; ở Kanban thẻ sang cột Đã hủy; ở Lịch thanh xám gạch ngang (R02) |
 | AC46 | Kinh doanh Mở lại YC-2610-0008 ở KD06 kèm lý do | Yêu cầu về chip Đang xử lý; ghi Chốt cho một phiên bản ở KD06.3 tạo được Booking mới (R02; RSD KD06 R19) |
 | AC47 | Người có quyền Chuyển người phụ trách chọn dòng ở chip Đã có Booking hoặc Đã hủy | Dòng không có ô chọn; yêu cầu Đã có Booking đổi người phụ trách theo Booking ở KD08; yêu cầu Đã hủy đổi người phụ trách khi Mở lại ở KD06 (R08) |
-| AC48 | YC-2610-0008 có BK-2610-0137 theo v3 (Chốt, 38.420 EUR) và v4 lưu ở chế độ điều chỉnh, Chưa có kết quả, chưa Chuyển sang Điều hành | Cột Báo giá ghi “v3 · Chốt” kèm 38.420 EUR, không phải v4; lọc Kết quả báo giá Chốt có YC-2610-0008, lọc Chưa có kết quả không có. Sau khi Chuyển sang Điều hành: “v4 · Chốt” kèm 42.680 EUR (R03; Q-RS17) |
+| AC48 | YC-2610-0008 có BK-2610-0137 theo v3 (Chốt, 38.420 EUR) và v4 lưu ở chế độ điều chỉnh, Chưa có kết quả, chưa Chuyển sang Điều hành | Cột Báo giá ghi “v3 · Chốt” (tệp Excel: 38.420 EUR), không phải v4; lọc Kết quả báo giá Chốt có YC-2610-0008, lọc Chưa có kết quả không có. Sau khi Chuyển sang Điều hành: “v4 · Chốt” (tệp Excel: 42.680 EUR) (R03; Q-RS17) |
 | AC49 | Như AC48, ở chế độ điều chỉnh yêu cầu đã sửa thành 20 khách, ngày đi 19/11/2026; Booking theo v3 18 khách, 18/11 – 25/11/2026 | Dòng YC-2610-0008 ghi 18 khách, 18/11/2026 – 25/11/2026; lọc Thời gian đi từ 19/11/2026 không có yêu cầu này; sau khi Chuyển sang Điều hành ghi 20 khách, 19/11/2026 – 26/11/2026 (R15; Q-RS18) |
 | AC50 | Sau AC22, Nam bấm Hoàn tác trên banner trong 10 giây | 3 yêu cầu về người phụ trách cũ; chip Đang xử lý về 12; thông báo gộp của Lê Thu Hà bị gỡ; lịch sử mỗi yêu cầu và QT03 có thêm mục Hoàn tác (E4.7, R08; Q-RS24) |
 | AC51 | Chuyển 3 yêu cầu cho Lê Thu Hà; trong 10 giây Lê Thu Hà chuyển tiếp 1 yêu cầu cho Phạm Thanh Tùng ở phiên khác; Nam bấm Hoàn tác | 2 yêu cầu về Nam; banner ghi 1 yêu cầu không hoàn tác được vì đã đổi tiếp; thông báo gộp của Lê Thu Hà còn, chỉ liệt kê yêu cầu không hoàn tác được (E4.7; RSD CH02 R05; CGD U2.06) |

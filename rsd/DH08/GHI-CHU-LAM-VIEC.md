@@ -1,5 +1,13 @@
 # Ghi chú làm việc · RSD DH08 v2.9
 
+## Chỉnh giao diện 26/11/2026 · Phân cấp mức gấp, trạng thái theo ngày thực tế (người dùng yêu cầu)
+
+Người dùng yêu cầu: màu và biểu tượng của dòng việc lấy từ dữ liệu (quá hạn đỏ, cần xử lý vàng, tin báo xám); tiêu đề và trạng thái hồ sơ Tour đi theo ngày thực tế. Cách hiểu đã chọn (Q6: tính lúc đọc, theo ngày của máy chủ; hàm `tourFileTiming` ở `packages/shared/src/urgency.ts`):
+- **Chỉ báo ngày ở header, sau nhãn trạng thái** (trạng thái lưu không đổi, vẫn do Bắt đầu Tour, Kết thúc Tour chuyển, 2.2): Mới tạo trước ngày khởi hành “Khởi hành sau n ngày” xám; đúng ngày “Khởi hành hôm nay” vàng; đã qua “Quá ngày khởi hành n ngày” đỏ. Đang diễn ra “Ngày d/n” xám (bắt đầu sớm hơn ngày khởi hành thì tính ngày 1), ngày cuối “Ngày n/n · kết thúc hôm nay” vàng, đã qua ngày kết thúc “Quá ngày kết thúc n ngày” đỏ. Đã kết thúc, Đã đóng, hoặc Booking đã hủy (W06 đã nói việc phải làm): không có chỉ báo.
+- **Tiêu đề khối Việc cần làm trước khởi hành** theo ngày: trước ngày khởi hành giữ chữ RSD; đúng ngày “Việc cần xong trước giờ khởi hành hôm nay”; đã qua mà hồ sơ còn Mới tạo “Việc còn thiếu · đã qua ngày khởi hành dd/mm/yyyy”. Tên vùng cho trình đọc màn hình giữ chữ RSD.
+- **Biểu tượng mỗi dòng việc** (R01): đỏ đồng hồ khi một phần của mục đã quá hạn (`overdue` > 0: việc checklist quá hạn, yêu cầu đổi lịch trình quá hạn phản hồi, NCC quá hạn phản hồi) hoặc đã qua ngày khởi hành; còn lại vàng “!”. Số trên tiêu đề đỏ khi có dòng đỏ, vàng khi không.
+- **Lịch trình** (W04): khi hồ sơ Mới tạo hoặc Đang diễn ra, ngày hôm nay tô nền và gắn nhãn Hôm nay, các ngày đã qua chữ nhạt (vẫn đủ tương phản AA).
+
 ## Cập nhật 12/11/2026 theo quyết định phase coding
 
 **Tệp:** `git mv` v2.8 → `RSD-DH08-Ho-so-Tour-v2.9.md`. Nguồn: `docs/QUYET-DINH-PHASE-CODING.md`, `docs/rsd/BOI-CANH-DU-AN.md` (bản sửa 12/11/2026), ADR 0001–0006. Không đánh số lại L, E, R, W, AC.
