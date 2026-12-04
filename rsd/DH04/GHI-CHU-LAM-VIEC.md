@@ -161,3 +161,6 @@ Theo quy tắc “tài liệu chưa rõ hoặc vênh nhau” (người dùng ch�
 
 **19/11/2026 · ticket 92 (cách hiểu đã chọn).**
 11. **Nhớ bộ lọc (1.2, CGD U3.02).** “Mở DH04 với bộ lọc, ngày sử dụng và số khách lần trước trong phiên” làm theo U3.02: ngày sử dụng, số khách, chip loại dịch vụ, Địa điểm, Hạng phòng, Loại tiền, công tắc Gồm cả ngừng dùng, hết hạn và sắp xếp nhớ trên máy chủ theo tài khoản, còn sau khi đăng xuất; ô tìm, trang và bảng trượt không nhớ. Sắp xếp luôn ghi trên URL (`?sort=SUPPLIER`), nên `/services` không tham số là mở từ menu. Ngày đã nhớ dù đã qua vẫn áp như người dùng nhập (thanh Tính giá cho nhập ngày bất kỳ).
+
+**02/12/2026 · người dùng chốt (bố cục danh sách).**
+12. **Chip loại dịch vụ thành bộ lọc “Loại dịch vụ”** (ngoại lệ 2.3, CGD K1.02). Hàng chip loại dịch vụ (một chip mỗi loại trong danh mục, dễ chiếm hai dòng) bỏ khỏi trên bảng; thay bằng bộ lọc chọn một “Loại dịch vụ” trên thanh công cụ, đứng sau ô tìm, mỗi lựa chọn (cả “Tất cả”) kèm số đếm như chip cũ (“–” khi tải lỗi). Tham số URL và giá trị nhớ không đổi (`type`). “Xóa bộ lọc” bỏ cả Loại dịch vụ. Ô Sắp xếp chuyển lên đầu phải thanh công cụ, cạnh nút Dạng xem.

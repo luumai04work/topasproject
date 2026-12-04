@@ -245,3 +245,10 @@ Tài liệu này không thuộc bản RSD. Nó lưu các quyết định đã ch
 
 - **Phần đầu 2.1 của Booking Đã hủy (E2.8, W09; KT01 L1.4, R07, bảng tác động R13).** Ô Còn phải thu đọc trạng thái công nợ KT01 trả: “Chờ điều chỉnh” khi Kế toán chưa lưu điều chỉnh (có hay chưa có lịch thanh toán, như dòng KT01.1, KT01 R03); “Đã điều chỉnh · Còn phải thu …”, “Đã điều chỉnh · Cần hoàn …” (số dương kèm nhãn, KD07 R04), “Đã điều chỉnh · Không còn phải thu” khi đã điều chỉnh, kết quả đúng như dòng KT01.1 (không tự tính lại, 1.5). KT01 không trả số liệu thì ghi “Chưa có dữ liệu công nợ” như E2.6, không ghi “Chờ điều chỉnh” (không đoán trạng thái khi không đọc được).
 - **KD08.2 của Booking Đã hủy (E2.8).** Ô tình trạng ở dòng Tổng (chỗ thường ghi khớp hoặc lệch giá trị) hiện “Chờ điều chỉnh” hoặc kết quả điều chỉnh; sau điều chỉnh: dòng “Phí hủy” của KT01 (hạn, số tiền, đã thu, còn phải thu, tình trạng) đứng đầu, các đợt cũ gạch ngang và ghi Hết hiệu lực (như KT01 W08); dòng Tổng ghi số tiền của khoản Phí hủy, đã thu gồm cả phần Cần hoàn (như KT01 W09 “đã thu”), còn phải thu của khoản Phí hủy (không hiện số âm; phần cần hoàn đọc ở ô tình trạng).
+
+## Bỏ thông tin lặp trên KD08 (27/11/2026)
+
+- **Tour Code chỉ ở phần đầu.** Người dùng chốt 27/11/2026: không lặp thông tin của phần đầu trong tab; Tour Code chỉ ở phần đầu (bấm mở DH08), khối Hồ sơ Tour không nhắc lại (dòng 161 “KD08.1 không nhắc lại … Tour Code” thắng R08 “Khối Hồ sơ Tour … Tour Code, trạng thái, …” và W05). Khối Hồ sơ Tour còn trạng thái hồ sơ, Điều hành phụ trách, liên kết khách đoàn.
+- **Số phiên bản.** Hiện ở phần đầu (giá trị · vN) và dòng Phiên bản báo giá của khối Nguồn Booking (liên kết KD06.3); tiêu đề khối hành trình chỉ ghi “Hành trình”, không ghi lại vN.
+- **Booking Đã hủy.** Nhãn trạng thái ở phần đầu, banner W09 và nhãn “Đã hủy theo Booking” cạnh mã yêu cầu ở khối Nguồn Booking; khối Hồ sơ Tour không gắn thêm nhãn “Booking đã hủy”, banner không nhắc lại trạng thái yêu cầu.
+- **Lịch thanh toán lệch giá trị (W15).** Banner chỉ hiện ở tab Thông tin; tab Điều khoản và lịch thanh toán đã có số chênh lệch ở dòng Tổng và nút Sửa lịch thanh toán.

@@ -2,6 +2,8 @@
 
 Không thuộc bản phát hành. Tạo 12/11/2026 khi viết RSD QT01 v1.0.
 
+- **Bỏ dòng “Cập nhật lúc … bởi …” ở chân bảng trượt (người dùng chốt 27/11/2026).** Theo quy tắc chung ở `DESIGN.md` (không dòng trạng thái lưu), chân tab Thông tin không còn ghi “Cập nhật lúc 09:35 bởi …” như W11, W13; sau khi lưu chân chỉ còn “Chưa có thay đổi” và nút Lưu khóa. Scenario QT01-AC16 và CGD-AC87 kiểm “Chưa có thay đổi” thay cho dòng này. Ai sửa, lúc nào vẫn xem ở tab Lịch sử.
+
 ## 1. Quyết định đã chốt
 
 | Mã | Câu hỏi | Trả lời (người dùng, 12/11/2026) | Tác động |

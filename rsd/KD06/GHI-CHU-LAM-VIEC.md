@@ -319,8 +319,8 @@ Sửa tại chỗ `RSD-KD06-Ho-so-yeu-cau-Tour-v1.6.md`, dòng “Thay đổi (1
 
 - **Phòng (R04).** Người lớn chỉ ở phòng đôi hoặc phòng đơn; số phòng đôi = làm tròn lên ((người lớn − phòng đơn) ÷ 2), sau phòng đơn tự xếp cho người lớn lẻ (AC89 giữ). Giường phụ không đổi số phòng, không làm tính lại phòng đơn tự xếp.
 - **Kiểm tra nhập (5.2, E1.1, E4.12).** Giường phụ số nguyên ≥ 0, không quá số trẻ em: lỗi cạnh ô “Giường phụ không quá số trẻ em”, chặn lưu yêu cầu và chặn tính giá. Nhiều hơn số phòng đôi: chỉ cảnh báo vàng như cũ.
-- **Tính giá (R13).** Cộng cả hai: trẻ em theo chính sách trẻ em trên dòng giá phòng như cũ, và khoản đi kèm Giường phụ. Tiền khoản giường phụ chia đều cho mọi trẻ em của điều kiện tính; khoản phòng đôi chia đều cho người lớn ở phòng đôi; phụ thu phòng đơn = giá phòng đơn − khoản phòng đôi cùng đêm ÷ người lớn ở phòng đôi, không trừ khoản giường phụ. Ví dụ C (AC93) tính lại bằng `docs/rsd/BO-TINH-GIA/tinh_vi_du.py`: 4 người lớn, 1 trẻ 8 tuổi, 1 giường phụ → giá vốn 5.100.000 ₫, người lớn 1.100.000 ₫, trẻ 1.210.000 ₫, tổng 5.610.000 ₫.
-- **Cách hiểu (agent, 18/11/2026): “mọi trẻ em” gồm cả trẻ dưới nhóm tuổi thấp nhất** (miễn phí ở chính sách trẻ em của dòng phòng): quyết định nói chia đều cho mọi trẻ em của điều kiện tính, không loại trẻ nào; trẻ miễn phí chỉ là giá 0 theo chính sách trẻ em, phần giường phụ vẫn cộng.
+- **Tính giá (R13).** (Đã thay bằng mục “Ticket 113” cuối tệp: trẻ có giường phụ chỉ trả giường phụ.) Cộng cả hai: trẻ em theo chính sách trẻ em trên dòng giá phòng như cũ, và khoản đi kèm Giường phụ. Tiền khoản giường phụ chia đều cho mọi trẻ em của điều kiện tính; khoản phòng đôi chia đều cho người lớn ở phòng đôi; phụ thu phòng đơn = giá phòng đơn − khoản phòng đôi cùng đêm ÷ người lớn ở phòng đôi, không trừ khoản giường phụ. Ví dụ C (AC93) tính lại bằng `docs/rsd/BO-TINH-GIA/tinh_vi_du.py`: 4 người lớn, 1 trẻ 8 tuổi, 1 giường phụ → giá vốn 5.100.000 ₫, người lớn 1.100.000 ₫, trẻ 1.210.000 ₫, tổng 5.610.000 ₫.
+- **Cách hiểu (agent, 18/11/2026; không còn áp từ 25/11/2026, xem Ticket 113): “mọi trẻ em” gồm cả trẻ dưới nhóm tuổi thấp nhất** (miễn phí ở chính sách trẻ em của dòng phòng): quyết định nói chia đều cho mọi trẻ em của điều kiện tính, không loại trẻ nào; trẻ miễn phí chỉ là giá 0 theo chính sách trẻ em, phần giường phụ vẫn cộng.
 - **Cách hiểu (agent, 18/11/2026): giường phụ Cố định khi điều kiện không có trẻ em.** E3.14 cho đổi số lượng đi kèm Giường phụ sang Cố định; R04 chỉ giới hạn ô Giường phụ của điều kiện, không giới hạn số Cố định trên dòng. Khi điều kiện có 0 trẻ em mà đêm có khoản giường phụ thì không có trẻ để chia; khoản chia theo căn cứ của chính nó (đơn vị dịch vụ) như khoản theo đoàn, xe, đơn vị của R13 (chia đều khách tính phí), vì đó là quy tắc chung của căn cứ này khi quy tắc riêng của giường phụ không áp được. Chưa có AC cho trường hợp này; cần người dùng xác nhận nếu muốn chặn hẳn.
 - **AC.** Viết lại AC92, AC93, AC95, AC100; AC94 giữ số, sửa lý do; AC96–AC99 không dựa trên 5 người lớn + 1 giường phụ nên giữ.
 - **Khoản thiếu giường phụ ở R13** ghi “Giường phụ · chưa thêm vào <dịch vụ>, <ngày>” cho khớp E4.12 và AC95 (trước ghi “chưa thêm vào dòng”).
@@ -385,31 +385,68 @@ Người dùng yêu cầu 23/11/2026: yêu cầu Tour phải là hạng khách s
 - **Cơ chế không đổi.** Vẫn là danh mục `room-classes` của QT05 (nay mang tên Hạng khách sạn, xem `docs/rsd/QT05/GHI-CHU-LAM-VIEC.md` mục Ticket 108); R13 vẫn chọn dòng giá theo giá trị đó, chưa chọn thì lấy hạng giá thấp nhất. Code, API, DB giữ tên `roomClass`.
 - **Ngoài phạm vi (giữ chữ “Hạng phòng”).** Cột hạng phòng của dòng giá DH03/DH05, bộ lọc tra cứu dịch vụ DH04, rooming list DH08.4 và mẫu QT04, nhật ký QT03 (trường “Hạng phòng”), proposal. Đổi các chỗ này khi người dùng yêu cầu.
 
-## AI: nhiều phương án và Sửa bằng AI (25/11/2026)
+## Ticket 115 · Hạng phòng của dòng giá điền tay; R13 chọn dòng giá theo tên (26/11/2026)
 
-Người dùng yêu cầu 25/11/2026: (1) khi AI đã tạo xong hoặc người dùng đã sửa xong mà muốn sửa tiếp bằng AI thì có khung chat ở cuối màn hành trình; (2) khi tạo hành trình bằng AI thì chọn được số phương án AI tạo, có màn khi đang tạo. Sửa tại chỗ `RSD-KD06-Ho-so-yeu-cau-Tour-v1.6.md`, dòng “Thay đổi (25/11/2026 · AI…)” ở đầu tài liệu. Không đổi số phiên bản RSD (như các thay đổi 18/11, 23/11).
+Người dùng chốt 26/11/2026: hạng phòng của dòng giá DH05.2 là chữ gõ tay (Deluxe, Superior…), không còn là giá trị danh mục Hạng khách sạn (xem `docs/rsd/DH03/GHI-CHU-LAM-VIEC.md` mục Ticket 115). Thay câu “R13 vẫn chọn dòng giá theo giá trị đó” của mục Ticket 108:
 
-**Người dùng chốt (hỏi 25/11/2026):**
+- **R13 chọn hạng phòng (người dùng chốt 26/11/2026).** Dịch vụ có nhiều hạng phòng: lấy các dòng có hạng phòng trùng tên Hạng khách sạn của điều kiện tính (không kể hoa thường, khoảng trắng thừa); không dòng nào trùng tên, hoặc điều kiện chưa chọn hạng, thì lấy hạng giá thấp nhất kèm cảnh báo có hạng khác. Trước đây điều kiện có hạng mà dịch vụ không có dòng hạng đó thì là khoản thiếu “không có dòng giá”; nay lấy hạng thấp nhất. Lý do giữ khớp tên: ví dụ A (Müller, BO-TINH-GIA; khách sạn Saigon River View có Superior và Deluxe, điều kiện Deluxe) giữ nguyên số. Giá tham chiếu ở Hành trình (L3.4) theo cùng quy tắc với Hạng khách sạn của yêu cầu.
+- **Hạng phòng của đêm lưu trú** (proposal R18, hạng mục lưu trú hồ sơ Tour): hạng phòng của dòng giá đã tính; không còn lấy Hạng khách sạn của điều kiện tính khi đêm không có giá (Hạng khách sạn không phải hạng phòng).
 
-| Câu hỏi | Trả lời | Ở RSD |
-|---|---|---|
-| Số phương án, cách chọn | 1–3, mặc định 1. Một phương án đi thẳng lên lưới; 2–3 thì có màn so sánh, chọn một phương án đưa lên lưới, các phương án khác bị bỏ | L3.5, W19, W52, W53, R09, 5.2 |
-| Thay đổi của khung chat áp thế nào | Áp ngay lên lưới (chưa lưu), có nhãn, kèm Hoàn tác lượt đó | L3.10 bước 2–3, W54 |
-| Lịch sử trò chuyện | Chỉ trong phiên; không lưu | L3.10 bước 4, E3.10, R09, 5.3 |
+## Ticket 115 (tiếp) · Tự gắn đi kèm Giường phụ cho đêm lưu trú (26/11/2026)
 
-**Người viết tự quyết (cần người dùng xem lại nếu khác ý):**
+Người dùng yêu cầu 26/11/2026 (YC-2611-0086: Hanoi Heritage Hotel đã có Giường phụ ở DH03 mà Tính giá báo “Giường phụ · chưa thêm vào dịch vụ” ở mọi đêm). Luật tính giá E4.12 (2), AC95 giữ nguyên; chỉ đổi cách đi kèm vào hành trình. Văn bản ở RSD dòng “Thay đổi (26/11/2026 · tự gắn …)”, E4.12, AC143–AC146. Cách hiểu đã chọn:
 
-1. **Màn Đang tạo dùng cho cả 1 phương án** (thay cho nút “Đang tạo” khóa ở bước cũ), để chỉ có một kiểu chờ.
-2. **Hướng của phương án** cố định theo số thứ tự: 1 Bám sát tiêu chí, 2 Khác tuyến hoặc điểm nhấn, 3 Tiết kiệm hơn trong ngân sách. Mỗi phương án là một lời gọi riêng (gateway nhận 2 lời gọi song song theo ghi chú ticket 106, nên phương án 3 có thể Đang chờ); không gọi một lần trả 3 phương án vì một lỗi sẽ mất cả ba và JSON dài dễ quá thời gian.
-3. **Một phần phương án lỗi** vẫn sang so sánh, thẻ lỗi có Thử lại riêng; mọi phương án lỗi thì W21 như cũ. Dừng tạo giữ phương án đã xong.
-4. **Hủy ở W53** có Hoàn tác trên thông báo ngắn (U2), vì bỏ nhầm thì mất cả lượt tạo.
-5. **Không có AI ở chế độ điều chỉnh** (giữ cách hiểu ticket 67 “Không AI ở chế độ điều chỉnh”), nên thanh Sửa bằng AI cũng ẩn ở đó; ẩn khi chỉ xem và khi không có gateway.
-6. **Phạm vi sửa của khung chat:** tên hành trình, ngày (thêm, xóa, chuyển, tiêu đề, nội dung tiếng Việt), hoạt động trong ngày (ticket 107), dòng dịch vụ (thêm, xóa, đổi, chuyển ngày, cách tính số lượng, số lượng Cố định, ghi chú). Không sửa tiếng Anh (để Dịch nháp, Dịch tự động lo), không giá, không đi kèm (như R09 cũ). Đổi dịch vụ bỏ đi kèm cũ như L3.8.
-7. **Lưới chỉ xem trong lúc chờ AI sửa**, để thay đổi trả về áp đúng hành trình đã gửi, khỏi phải trộn với sửa tay xảy ra cùng lúc.
-8. **Hoàn tác** chỉ ở lượt gần nhất và chỉ khi chưa sửa tay sau lượt đó (tránh hoàn tác đè mất sửa tay); hoàn tác lần lượt từng lượt ngược về trước.
-9. **Nhật ký lần gọi không ghi nội dung tin nhắn, câu trả lời hay nội dung phương án**, để khớp “lịch sử chỉ trong phiên”; chỉ ghi người, thời điểm, mục đích, mã yêu cầu, số thay đổi, kết quả. Lịch sử yêu cầu ghi dấu “có sửa bằng AI” cho lần lưu.
-10. **Tin nhắn người dùng gửi nguyên văn**, không lọc dữ liệu cá nhân; ô nhập nhắc không nhập tên, email, điện thoại khách. Mỗi lượt gửi kèm tối đa 20 lượt trước.
+- **Đêm lưu trú** là dòng mà bộ tính giá coi là dòng phòng (R13): cách tính Theo số phòng và đơn vị tính của dịch vụ có căn cứ Phòng. Dòng khách sạn tính Cố định hoặc Theo số khách không tự gắn.
+- **Giường phụ được gắn** là đi kèm Đang dùng có dấu Giường phụ của chính dịch vụ phòng (DH03 R23, tối đa một), số lượng Theo số giường phụ (R07). Không có thì không gắn, không báo gì thêm ở Hành trình; Tính giá báo thiếu như cũ.
+- **Khi nào tự gắn:** yêu cầu có giường phụ (> 0, số ở Thông tin yêu cầu, không phải điều kiện tính) và dòng phòng vừa vào lưới: + Thêm dịch vụ, Đổi dịch vụ (đi kèm cũ vẫn bị bỏ theo L3.8, Giường phụ của dịch vụ mới được gắn), Sao chép Tour mẫu, Gộp ngày từ Tour mẫu (chỉ các ngày gộp vào), đề xuất AI, sửa bằng AI (chỉ dòng AI thêm hoặc đổi dịch vụ). Dòng đã có trên lưới không bị gắn lại tự động: người dùng đã bỏ Giường phụ thì giữ đúng lựa chọn đó.
+- **Hành trình đã có:** dải nhắc “<n> đêm lưu trú chưa có đi kèm Giường phụ (yêu cầu có <m> giường phụ).” kèm nút “Gắn giường phụ cho mọi đêm”, chỉ khi người dùng sửa được hành trình (quyền `KD06.sua`, yêu cầu Đang xử lý hoặc chế độ điều chỉnh, như mọi thao tác sửa lưới) và có ít nhất một đêm lưu trú thiếu Giường phụ mà dịch vụ phòng **có** Giường phụ Đang dùng (đêm không có Giường phụ ở DH03 không đếm, vì bấm cũng không gắn được). Bấm gắn cho mọi đêm đó, toast “Đã gắn Giường phụ cho <n> đêm” có Hoàn tác, lưới chưa lưu. Không cần mã quyền mới.
+- **Web lấy Giường phụ** qua `GET /api/services/:id/add-ons` (Giường phụ xếp đầu); phía API (Tour mẫu, AI) đọc thẳng DH03 trong cùng hàm dựng bản nháp.
 
-**Hình.** Thêm W52, W53, W54; dựng lại W19 (ô Số phương án; sửa dải xanh vỡ dòng có từ trước), W21 (cùng form). `node build.js W19 W21 W52 W53 W54`. Hình khác của tab Hành trình chưa vẽ thanh Sửa bằng AI thu gọn (ghi ở đầu RSD).
+## Ticket 110, 111 · AI nhiều phương án và sửa hành trình qua khung chat (25/11/2026)
 
-**Thay đổi cần làm ở nơi khác:** hợp đồng API AI (`ai-proposals`) thêm số phương án, hướng và các trường tóm tắt của phương án; API mới cho Sửa bằng AI (mục đích mới trên gateway, schema danh sách thay đổi); nhật ký `AI_GATEWAY` thêm mục đích Sửa bằng AI, số thứ tự và hướng phương án.
+Người dùng gửi 25/11/2026 văn bản L3.5 mới (W19 Số phương án, W52, W53, W20), L3.10 (W54), E3.1, E3.10, E3.15–E3.20 kèm hình W19, W52, W53, W20, W54, W21; chép nguyên vào RSD. R09, R24, R25, R27, 5.1–5.3 và AC123–AC138 do người làm viết theo văn bản đó. Người dùng duyệt danh sách sửa và các cách hiểu dưới đây trước khi làm (“bắt đầu chỉnh sửa”).
+
+Ticket 110 (nhiều phương án):
+
+- **Hướng gắn với số thứ tự.** Phương án 1 Bám sát tiêu chí (`FOLLOW_CRITERIA`), 2 Khác tuyến hoặc điểm nhấn (`ALTERNATIVE_ROUTE`), 3 Tiết kiệm hơn trong ngân sách (`BUDGET_SAVER`), theo các thẻ của W19 (“+ Khác tuyến”, “+ Tiết kiệm hơn”: chọn thêm phương án là thêm hướng). Chọn 1 phương án là hướng 1, prompt như trước cộng hướng.
+- **Chạy lần lượt.** Hàng đợi việc nền đã chạy từng job một (`JobQueue`), nên phương án chưa tới lượt là Đang chờ, không thêm tham số cấu hình số lời gọi song song. Mỗi phương án tối đa 60 giây riêng (thời gian chờ của gateway); 3 phương án có thể mất tới 3 phút. Phương án 1 chạy trước: hàng đợi nay sắp job theo thời điểm thêm rồi theo thứ tự thêm (`queued_jobs.seq`), vì các phương án của một lần bấm cùng thời điểm.
+- **Đang chờ, Đang tạo.** Bảng `ai_calls` thêm `started_at` (lúc job bắt đầu gọi gateway): còn chờ mà chưa bắt đầu là Đang chờ (`WAITING`), đã bắt đầu là Đang tạo (`RUNNING`). Trạng thái lưu của lời gọi vẫn là PENDING, DONE, FAILED, thêm CANCELLED. API cũ `GET …/ai-proposals/:jobId` giữ `status` PENDING cho cả chờ và đang chạy.
+- **Lô phương án.** Một lần bấm Tạo tạo một lô (`batch_id`), mỗi phương án một dòng `ai_calls` có `variant`. Thử lại một phương án (E3.15) thêm dòng mới cùng lô, cùng số thứ tự; lô đọc dòng mới nhất của mỗi phương án. Thử lại ở W21 (mọi phương án lỗi) tạo lô mới với cùng tiêu chí, cùng số phương án.
+- **Dừng.** Dừng tạo đánh dấu CANCELLED các lời gọi chưa xong; job chưa bắt đầu thì không gọi gateway nữa; job đang gọi thì kết quả về sau bị bỏ (không ghi đè dòng đã CANCELLED). Gateway không có lệnh hủy giữa chừng, nên lời gọi đang chạy vẫn tốn một lượt dùng của tài khoản chung. Nhật ký lần gọi `AI_GATEWAY` ghi dòng CANCELLED với `outcome: 'CANCELLED'`. Đưa một phương án lên lưới thì màn gọi Dừng cho lô (lời gọi đang thử lại bị hủy, E3.15). Rời tab, rời hồ sơ khi đang tạo (E3.17): màn gọi Dừng.
+- **Thời gian tạo** ở W52 = lúc xong − lúc bắt đầu, theo đồng hồ hệ thống (CLOCK).
+- **Thẻ W53.** AI trả thêm `highlights` (≤ 3 câu ngắn), `pace` (RELAXED, MODERATE, INTENSIVE như ô Nhịp độ của W19), `longestDriveHours` (số giờ, có thể trống), `entry`, `exit` (nơi vào, nơi ra). Thẻ ghi “Vừa phải · xe dài nhất 3,5 giờ”, “Hà Nội → Đà Nẵng”; AI không trả mục nào thì dòng đó ghi “—”. Số ngày, số dịch vụ, số khớp danh mục, số chưa gán NCC hệ thống đếm như dải W20.
+- **Hoàn tác của Hủy ở W53** mở lại W53 từ dữ liệu màn còn giữ (không gọi AI, không đọc lại máy chủ); thông báo đóng thì màn bỏ dữ liệu đó.
+- **Mở lại W19 giữ số phương án.** `GET …/ai-proposals/defaults` trả `variants` của lô mới nhất của yêu cầu (chưa có thì 1), như đã giữ tiêu chí.
+
+Ticket 111 (khung chat):
+
+- **Ai kiểm và áp.** Máy chủ nhận hành trình trên lưới (cùng dạng ngày của Lưu hành trình) và tin nhắn, gọi AI, rồi tự kiểm và áp từng thay đổi lên đúng hành trình đã gửi (cần danh mục dịch vụ để gán NCC, R09); trả hành trình mới (dạng nháp như Ghép ngày), nhãn Mới, Sửa bằng AI của ngày và dòng, tóm tắt theo ngày, các thay đổi bị bỏ và lý do. Không ghi gì vào yêu cầu. Màn thay lưới bằng hành trình đó và giữ bản trước lượt để Hoàn tác.
+- **Tham chiếu.** Ngày gửi cho AI có mã `D1…Dn`, dòng `D3.L2` theo thứ tự trên lưới lúc gửi; ngày AI thêm có mã AI tự đặt (`N1`…) để các thay đổi sau trong cùng lượt trỏ tới. Thay đổi: đổi tên hành trình; sửa tiêu đề, nội dung ngày; thêm, xóa, chuyển ngày; thay hoạt động của ngày; thêm, bỏ dòng; đổi dịch vụ của dòng; đổi cách tính số lượng, số lượng cố định, ghi chú của dòng. Thay đổi khác (tiếng Anh, giá, đi kèm, loại không biết) bị bỏ với lý do “không được sửa”.
+- **“n thay đổi” đếm theo ngày**: số ngày bị sửa, thêm hoặc xóa trong lượt (W54: Ngày 9 sửa tiêu đề, nội dung, bỏ 2, thêm 2 dòng là “đã áp 1 thay đổi”). Chân trang cộng dồn từ lần lưu gần nhất: số ngày có nhãn, số dòng thêm, bỏ, đổi (W54: 1 ngày, 4 dịch vụ).
+- **Gợi ý nhanh.** Mỗi tin trả lời của AI kèm tối đa 4 gợi ý cho lượt sau; trước lượt đầu dùng 4 gợi ý cố định trong tệp ngôn ngữ (Bớt di chuyển đường dài, Thêm 1 ngày nghỉ, Rút bớt 1 ngày, Đổi khách sạn sang hạng cao hơn).
+- **Lượt trước gửi kèm**: mọi lượt trong phiên (tin của người dùng và câu trả lời của AI), vì lịch sử bị xóa ở mỗi lần lưu.
+- **Ô nhập** 1–2.000 ký tự (như ghi chú cho AI); nội dung lời gọi chỉ giữ trong `ai_calls` tới khi lời gọi xong (đầu vào bị xóa khi xong), nhật ký không có nội dung tin.
+- **Nhãn Mới, Sửa bằng AI** giữ trên lưới tới khi lưu, Hủy thay đổi hoặc Bỏ đề xuất. Một ngày vừa Mới vừa bị sửa ở lượt sau vẫn là Mới.
+- **“Có sửa bằng AI” khi lưu.** Lưu hành trình gửi `aiEdited: true` khi lưới có lượt AI đã áp chưa hoàn tác; mục lưu hành trình ở lịch sử yêu cầu (QT03) ghi thêm “có sửa bằng AI”.
+
+## Ticket 113 · Trẻ có giường phụ chỉ trả giường phụ (25/11/2026)
+
+Người dùng chốt 25/11/2026: “Trẻ có giường phụ chỉ tính tiền giường phụ. Không tính thêm chính sách trẻ em. Các trẻ còn lại (không có giường phụ) vẫn tính theo chính sách trẻ em. 2 bé, 2 giường phụ thì chỉ còn 1.200.000, không có dòng trẻ em.” Thay ý “tính cộng cả hai” của mục giường phụ 18/11/2026 ở trên. Sửa R04, R13, AC93, AC95, AC100; thêm AC139, AC140; ví dụ C của `docs/rsd/BO-TINH-GIA/VI-DU-TINH-GIA-v1.0.md` tính lại bằng `tinh_vi_du.py` (cách hiểu 19 sửa, thêm 20).
+
+- **Chỉ ở dòng phòng.** Quy tắc áp cho dòng khách sạn (dịch vụ căn cứ phòng, cách tính Theo số phòng), nơi có khoản giường phụ. Dịch vụ khác (ăn, vé, thuyền, xe…) vẫn tính mọi trẻ theo chính sách trẻ em hoặc chia khách tính phí như trước.
+- **Trẻ nào có giường phụ** (người làm chọn): giường phụ dành cho trẻ lớn tuổi nhất trước, cùng tuổi thì theo thứ tự nhập; cùng một nhóm trẻ ở mọi đêm, mọi khách sạn. Lý do: trẻ nhỏ thường ngủ chung giường hoặc miễn phí theo chính sách; giường phụ là giường cho trẻ lớn. Cần người dùng xác nhận nếu muốn chọn khác (ví dụ cho người dùng chỉ định từng trẻ).
+- **Khoản trẻ em của đêm** chỉ gồm các trẻ không có giường phụ; không còn trẻ nào thì không có khoản trẻ em. Khoản giường phụ chia đều cho các trẻ có giường phụ (mỗi trẻ một giường).
+- **Đêm thiếu giường phụ** (khoản thiếu “Giường phụ · chưa thêm vào …”, E4.12): trẻ có giường phụ vẫn không có giá chính sách trẻ em ở đêm đó; giá nhập tay của khoản thiếu chia cho các trẻ có giường phụ.
+- **Giường phụ Cố định khi điều kiện có 0 giường phụ** (E3.14): không trẻ nào có giường phụ, mọi trẻ tính theo chính sách trẻ em, khoản giường phụ Cố định chia đều cho mọi trẻ em như trước.
+- **Dòng giá bán** không đổi quy tắc: trẻ cùng nhóm tuổi gộp một dòng bình quân, kể cả khi một trẻ có giường phụ và một trẻ không (AC140: 550.000 bình quân → 610.000 ₫).
+
+## Ticket 114 · Đề xuất AI tự điền điểm đến và ảnh của ngày (25/11/2026)
+
+Người dùng yêu cầu 25/11/2026: tạo hành trình bằng AI thì Điểm đến trong ngày và Ảnh của ngày ở phần “Trên proposal” có sẵn. Yêu cầu không nói nguồn; cách hiểu đã chọn (R09, AC141, AC142):
+
+- **Điểm đến do AI chọn trong danh sách gửi kèm**, không để AI tự viết tên: điểm đến của ngày là giá trị QT05 `locations` (ticket 100), nên AI nhận danh sách mã và tên. Danh sách là nơi của NCC có dịch vụ trong danh mục gửi AI, đúng tập ô Điểm đến trong ngày cho chọn ở KD06.2. Mã lạ bị bỏ.
+- **AI không chọn điểm nào thì lấy nơi của NCC các dịch vụ đã gán của ngày** theo thứ tự dòng, để ngày nào có dịch vụ có nơi cũng có điểm đến.
+- **Ảnh lấy từ ảnh đã có, AI không tạo ảnh.** Nguồn chính là ảnh ngày của Tour mẫu Đang dùng có cùng điểm đến: ticket 102 làm ảnh ngày Tour mẫu chính để dùng cho proposal. Ảnh ngày hành trình của yêu cầu khác không dùng (có thể là ảnh riêng của khách khác). Ngày không có ảnh Tour mẫu nào thì lấy ảnh khách sạn của ngày (hồ sơ khách sạn DH03), vì proposal vẫn cần ảnh. Ảnh khách sạn chỉ là nguồn dự phòng, vì proposal đã có khối khách sạn riêng.
+- **Quay vòng theo điểm đến, không dùng lại ảnh giữa các ngày**: ngày đi qua nhiều nơi có ảnh của từng nơi, không bị 5 ảnh đều của nơi đầu; nhiều đêm cùng khách sạn thì mỗi đêm lấy ảnh tiếp theo của khách sạn.
+- **Không điền bữa ăn** (người dùng không yêu cầu, và AI không biết dịch vụ nào đã gồm bữa). **Ngày do khung chat thêm** (L3.10) không tự điền: yêu cầu chỉ nói tạo hành trình.
+- Quyền xem ảnh không đổi: người có `KD06.xem` đã đọc được ảnh ngày Tour mẫu (ticket 102) và ảnh khách sạn (ticket 100).

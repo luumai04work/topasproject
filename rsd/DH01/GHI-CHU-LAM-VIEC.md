@@ -2,6 +2,8 @@
 
 Tài liệu này không thuộc bản RSD. Nó lưu các quyết định đã chốt và các thiết kế do người viết tự quyết, cần người dùng xác nhận.
 
+- **27/11/2026 · Bỏ thông tin lặp và dòng lưu lần cuối (người dùng chốt; quy tắc chung ở `docs/rsd/CHUAN-GIAO-DIEN/GHI-CHU-LAM-VIEC.md`).** Dòng dưới tiêu đề bảng trượt không còn “Lưu lần cuối … bởi …” (2.7). Chế độ chỉ đọc bỏ ô Tên mẫu, Loại Tour (đã ở tiêu đề); mẫu mặc định bỏ ô Loại Tour chỉ đọc. Bỏ nhãn “Chỉ xem” cạnh tiêu đề, giữ câu ở chân (scenario kiểm). Bỏ câu giải thích dưới bảng Lịch sử phiên bản.
+
 ## Cập nhật 12/11/2026 theo quyết định phase coding
 
 **Tệp:** `git mv` v1.4 → `RSD-DH01-Mau-checklist-dieu-hanh-v1.5.md`. Nguồn: `docs/QUYET-DINH-PHASE-CODING.md`, `docs/rsd/BOI-CANH-DU-AN.md` (bản sửa 12/11/2026), ADR 0001, 0002. Không đánh số lại L, E, R, W, AC.

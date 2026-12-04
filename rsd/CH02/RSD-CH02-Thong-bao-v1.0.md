@@ -374,7 +374,7 @@ Mỗi luồng có mã L, ngoại lệ có mã E. Mỗi bước ghi theo dạng *
 - **Danh sách mã** trong thông báo gộp hiện tối đa 10 mã theo thứ tự của nguồn (ngày khởi hành, ngày dùng, hoặc thứ tự trong thao tác), còn lại “và k … khác”.
 - **Thời gian** theo thời điểm làm mới: dưới 1 phút “vừa xong”; dưới 60 phút “n phút trước”; dưới 24 giờ “n giờ trước”; còn lại “dd/mm hh:mm”, khác năm hiện tại thì “dd/mm/yyyy hh:mm”. Di chuột hiện đủ ngày giờ và thời điểm tạo khi khác thời điểm làm mới.
 - **Dòng phụ:** tên màn nguồn (ví dụ “Hồ sơ Tour”, “Booking”), người gây ra (họ tên lúc tạo), thời gian; nhắc định kỳ ghi “Nhắc hằng ngày” thay người gây ra.
-- Biểu tượng theo module của màn nguồn (Kinh doanh, Điều hành, Kế toán, HDV); không dùng màu đỏ (K6).
+- Biểu tượng theo mức gấp, tính từ loại và tham số của thông báo lúc tải bảng (người dùng chốt 26/11/2026, thay câu cũ “theo module của màn nguồn; không dùng màu đỏ”): **Quá hạn** đỏ (hình đồng hồ) khi việc đã qua hạn (TB-DH02-03, TB-DH08-03; TB-DH07-03 khi đã qua ngày khởi hành; TB-DH08-01, 02 khi đã qua hạn phản hồi; TB-DH02-02 khi đã qua ngày hết hạn); **Cần xử lý** vàng (“!”) khi người nhận phải làm việc; **Tin báo** xám (“i”) khi chỉ để biết hoặc đã Đã xử lý. Danh sách loại theo mức ở `GHI-CHU-LAM-VIEC.md`. Màu luôn kèm hình và tên mức (K6.03).
 
 ### R12. Cấu hình phụ thuộc
 

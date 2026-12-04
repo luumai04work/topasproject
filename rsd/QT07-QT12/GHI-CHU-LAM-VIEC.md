@@ -165,3 +165,26 @@ QT10, QT11, QT12. Tài liệu chưa nói rõ; chọn cách hiểu để mọi c�
 - **QT12 · Điều hành phụ trách** (5.2 “Tài khoản QT01, kể cả ngừng hoạt động”; sửa sau review 18/11/2026): danh sách gồm mọi tài khoản có vai trò hệ thống Điều hành, kể cả tài khoản bị khóa hoặc không còn vai trò (ghi “(ngừng hoạt động)”), cộng người đang phụ trách hồ sơ; không liệt kê tài khoản chỉ có vai trò khác vì họ không phụ trách được hồ sơ Tour (Q-RS13), chọn họ không có tác dụng. Dòng ghi người phụ trách kèm “(ngừng hoạt động)” như DH07.
 - **QT11 · NCC ngừng dùng** giữ chữ “(ngừng dùng)” của giá trị (CGD K2.02), không dùng chữ “(ngừng hoạt động)” của người.
 - **Tên tệp xuất** (R13 chỉ ghi QT10): `QT11_Hieu-suat-NCC_<từ>_<đến>.xlsx`, `QT12_Su-co-chi-phi_<từ>_<đến>.xlsx`. Trang Chi tiết: QT10 mỗi đợt / khoản còn nợ một dòng; QT11 mỗi lần đặt một dòng như W17; QT12 mỗi sự cố, mỗi khoản một dòng.
+
+## Khách hàng và Người phụ trách chọn nhiều (người dùng chốt 26/11/2026)
+
+Người dùng chốt 26/11/2026: bộ lọc Khách hàng và mọi bộ lọc Người phụ trách của QT07–QT12 là **chọn nhiều** (CGD K2.02), không còn chọn một; dòng khớp khi có bất kỳ giá trị đã chọn. NCC của QT11 vốn đã chọn nhiều và là mẫu theo. Sửa RSD v1.3 (dòng thay đổi bổ sung 26/11/2026): R02, R13, 5.2; thêm AC55. Không đổi luồng, không vẽ lại hình (hình vẽ nút “Khách hàng: Tất cả” vẫn đúng khi chưa chọn).
+
+**Phạm vi đã đối chiếu với code**
+
+| Báo cáo | Bộ lọc | Giá trị |
+|---|---|---|
+| QT07 | Khách hàng; Người phụ trách (Booking) | khách; tài khoản |
+| QT08 | Người phụ trách (yêu cầu) | tài khoản |
+| QT09 | Khách hàng; Người phụ trách hai nhóm | khách; Kinh doanh phụ trách Booking hoặc Điều hành phụ trách hồ sơ |
+| QT10 | Khách hàng hoặc NCC | mã khách (Phải thu) hoặc mã NCC (Phải trả) |
+| QT12 | Điều hành phụ trách | nhân sự, cộng Chưa giao |
+
+**Cách hiểu đã chọn**
+
+- **QT10 cả hai mục.** R02 ghi một ô “Khách hàng hoặc NCC” đổi theo mục; ô Khách hàng chọn nhiều thì ô NCC (cùng ô, 5.2 vốn ghi “NCC chọn nhiều”) cũng chọn nhiều. Đổi mục vẫn bỏ các giá trị đã chọn (mã khách và mã NCC khác nhau).
+- **QT09 chọn người của cả hai nhóm cùng lúc.** Danh sách vẫn chia hai nhóm Kinh doanh phụ trách Booking, Điều hành phụ trách hồ sơ; tích tiêu đề nhóm thì chọn cả nhóm (CGD K2.02 bảng chọn có nhóm). Tour khớp khi Booking do một người Kinh doanh đã chọn phụ trách **hoặc** hồ sơ do một người Điều hành đã chọn phụ trách (cùng một bộ lọc nên theo “hoặc”, K2.05).
+- **QT12 Chưa giao** là một giá trị như người (CGD K2.02 “Người”: “có Chưa có người phụ trách khi trường có thể trống”); chọn Chưa giao cùng người khác thì giữ hồ sơ chưa giao và hồ sơ của những người đó.
+- **Tệp xuất và QT03** ghi bộ lọc chọn nhiều bằng tên các giá trị đã chọn, xếp theo tên, nối bằng dấu phẩy (như NCC của QT11); QT12 ghi “Chưa giao” sau các tên. Nút trên màn ghi theo thứ tự tích, từ 3 giá trị ghi “n giá trị” (K2.02).
+- **Bộ lọc đã nhớ, đường dẫn cũ (U3.07).** Bộ lọc nhớ hoặc đường dẫn lưu trước 26/11/2026 có một giá trị (`customerId`, `ownerId`, `operationsOwner`, `counterparty`) được đọc thành danh sách một giá trị, không bỏ; giá trị sai dạng vẫn bỏ như mọi tham số.
+- **Xóa bộ lọc** đưa các bộ lọc chọn nhiều về Tất cả (không giá trị nào), như R14.

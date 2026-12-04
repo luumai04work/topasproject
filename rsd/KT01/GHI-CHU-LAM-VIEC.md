@@ -281,3 +281,30 @@ Tài liệu này không thuộc bản RSD. Nó lưu các quyết định đã ch
 **19/11/2026 · ticket 92 (cách hiểu đã chọn, nhớ lựa chọn U3).**
 - **Nhớ tab, chip, bộ lọc (CGD U3.01, U3.02).** CGD U3.01 nêu “tab đang mở ở KT01” là lựa chọn được nhớ và U3 thắng RSD; mục 1.2 “Mở KT01.1, chip Tất cả” (Kinh doanh: chip Của tôi bật sẵn) là lần mở đầu (U3.04). KT01 nhớ theo tài khoản, còn sau khi đăng xuất: tab mở lần cuối và, cho từng tab, chip và bộ lọc của tab đó (KT01.1: chip, Của tôi; KT01.2: chip, NCC, loại tiền; KT01.3: chip, tình trạng hồ sơ). Không nhớ ô tìm, trang, bảng trượt hay Tour đang mở, bộ lọc Booking, khách của liên kết (QT10, KD08.2).
 - **Mở từ menu** (đường dẫn không tham số): tab đã nhớ với chip, bộ lọc của nó (tab không còn quyền xem thì KT01.1); bấm một tab ở thanh tab mở tab đó với chip, bộ lọc đã nhớ của tab. Mở bằng đường dẫn có tham số (thẻ Việc của tôi, KD08.2, DH03 Xem công nợ) theo đường dẫn và không ghi đè lựa chọn đã nhớ (U3.06). Về chip Tất cả sau khi Ghi phải trả là việc của màn, không phải lựa chọn của người dùng, nên không nhớ.
+
+## Bố cục danh sách theo CGD K0.01 (người dùng chốt 26/11/2026)
+
+**Người dùng chốt:** danh sách của KT01 phải hiện ít nhất 10 dòng ở 1280 × 800 (K0.01); mỗi ô một dòng; tách “Cần thu tiếp” thành cột số tiền và cột hạn; tỷ giá đưa lên đầu cột hoặc vào tooltip; bỏ màu nền dòng theo tình trạng, chỉ giữ pill. Đo trên bản demo: KT01.1 trước đó chỉ hiện khoảng 6 dòng, sau khi sửa hiện 13 dòng; KT01.2 và KT01.3 hiện 10–12 dòng; bảng vừa 1066 px, không cuộn ngang.
+
+**Cách hiểu đã chọn (thay hình W01, W17, W19, W24, W25 ở những điểm sau):**
+- **Một dòng mỗi ô** ở các bảng KT01.1, KT01.2 (cả Chờ ghi phải trả), KT01.3 và bảng Khoản công nợ của một Tour. Tên khách (KT01.1, KT01.3), dịch vụ (KT01.2), nội dung (bảng khoản của Tour) chiếm phần rộng còn lại của bảng, dài thì cắt “…”, rê chuột thấy đủ; tên NCC, đối tượng, người phụ trách cũng cắt như vậy khi quá dài. Nút Mở quyết toán đứng cạnh nhãn Chưa quyết toán thay vì xuống dòng.
+- **Cần thu tiếp (KT01.1) tách làm hai cột:** “Cần thu tiếp” (số còn thu của đợt kế tiếp, căn phải như cột tiền) và “Hạn” (hạn của đợt đó). Số đợt (“Đợt 2”) không còn hiện trong ô; rê chuột vào hai ô này thấy đủ “Đợt 2 · 26.894 EUR · 13/11/2026”, bảng trượt vẫn liệt kê từng đợt.
+- **Ngày lấy tỷ giá (E0.13, R04):** ô ≈ VND chỉ ghi “≈ 344.736.000”; khi tỷ giá lấy từ ngày khác hôm nay, số có gạch chân chấm, rê chuột thấy “≈ 344.736.000 · tỷ giá 22/10/2026”, trình đọc màn hình đọc cả ngày. Tiêu đề cột ≈ VND có tooltip nêu tỷ giá đang dùng (cùng chữ với dòng đầu màn). Dòng đầu màn vẫn ghi “<loại tiền> theo tỷ giá <ngày>” như E0.13, AC54, nhưng gộp các loại tiền cùng một ngày (“EUR, USD, AUD, GBP, JPY theo tỷ giá 19/11/2026”) cho ngắn. Đây là cách đọc chữ E0.13 “ghi ngày lấy tỷ giá cạnh số ≈ VND” theo quyết định của người dùng: ngày vẫn gắn với từng số, nhưng nằm trong tooltip.
+- **Không tô nền dòng theo tình trạng** (bỏ `tr.bad`, `tr.hot` của hình W01, W19, W24, W25): tình trạng chỉ đọc ở pill. Vẫn giữ nền của dòng đang chọn (`sel`) và dòng vừa ghi từ chi phí phát sinh (W27 `tr.new`); dòng bấm được đổi nền nhạt khi rê chuột.
+- **Booking chưa có lịch (E1.1):** dòng ghi “Chưa có lịch thanh toán” một lần, trong một ô trải qua bốn cột Còn phải thu, ≈ VND, Cần thu tiếp, Hạn (đúng E1.1: dòng ghi câu đó, không có số còn phải thu); pill Tình trạng dùng tên ngắn của chip “Chưa có lịch” để cột Tình trạng không rộng thêm 50 px.
+
+## Ô tổng ở phần đầu theo USD và VND (góp ý 26/11/2026, người dùng chốt)
+
+**Góp ý:** ô tổng ở đầu KT01 “nhiều chữ quá, hiển thị USD và VND thôi”. Hình W01 ghi mọi loại tiền gốc trong ô (“77.644 EUR · 33.000 AUD · 2.016.000 JPY · 1.250 GBP · 210.000.000 ₫”, xuống ba dòng) rồi thêm dòng “≈ 3.272.920.120 ₫”. Người dùng chốt cách hiểu: mỗi ô hiện đúng hai số quy đổi, ≈ USD và ≈ VND; không bỏ tiền của loại tiền khác.
+
+**Cách hiểu đã chọn (thay 2.1 “tổng ở phần đầu tách theo từng loại tiền” và dòng ≈ VND của R04 ở ô tổng; mọi bảng, bảng trượt, giao dịch vẫn theo loại tiền gốc):**
+- **Mỗi ô tổng của cả ba tab** (KT01.1, KT01.2, KT01.3, cả phần đầu khi xem một Tour) hiện hai dòng: ≈ USD rồi ≈ VND. ≈ VND là số API đã tính (R04, không đổi). ≈ USD tính từ cùng số đó: tiền USD giữ nguyên, phần còn lại của ≈ VND chia tỷ giá USD có hiệu lực hôm nay (QT05 R13), làm tròn half-up tới cent, hiện số nguyên đô la. Ô chỉ có một loại tiền thì dòng của loại tiền đó là số đúng, không có “≈” (ô chỉ có ₫: “210.000.000 ₫”). Ô không có tiền ghi “0 USD” và “0 ₫”.
+- **Số theo loại tiền gốc** không mất: rê chuột vào hai dòng thấy “Theo loại tiền gốc: 77.644 EUR · 33.000 AUD · …”, trình đọc màn hình đọc cả câu.
+- **Thiếu tỷ giá:** loại tiền chưa có tỷ giá nào (E0.13) đứng ngoài cả hai số, ghi dưới ô “chưa gồm JPY (chưa có tỷ giá)” như trước; USD chưa có tỷ giá mà ô có loại tiền khác thì dòng USD ghi “USD chưa có tỷ giá”.
+- **Ô Đến hạn, Quá hạn của KT01.3** giữ hai phía Thu, Trả, mỗi phía hai dòng ≈ USD, ≈ VND; ô không có phía nào ghi “0”.
+- **Dòng đầu màn** ghi “≈ USD, VND theo tỷ giá <ngày>, chỉ để tham khảo” (trước: “≈ VND theo tỷ giá …”).
+- API không đổi (`approxVnd` của ô vẫn như hợp đồng); ≈ USD là hàm thuần `cardTotals` trong `packages/shared`. AC50 (API: ô liệt kê từng loại tiền, không cộng) vẫn đúng ở API; trên giao diện số theo loại tiền gốc nằm trong tooltip.
+
+## Thứ tự thanh công cụ và hàng chip (góp ý 26/11/2026)
+
+Hình W01, W17, W24 đặt hàng chip trước, ô tìm và bộ lọc ở cuối cùng một dòng; với 7–9 chip, ô tìm bị đẩy xuống dòng dưới hàng chip, ngược với mọi danh sách khác (góp ý: “chỗ thì search ở trên quick filter, chỗ thì ở dưới”). Cả ba tab theo thứ tự CGD K1.02: thanh công cụ (ô tìm, bộ lọc NCC, loại tiền, trạng thái hồ sơ) rồi hàng chip dưới nó. CGD thắng hình.
